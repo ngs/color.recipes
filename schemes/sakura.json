@@ -11,16 +11,16 @@
     "pink"
   ],
   "roles": {
-    "background": "#3d2a33",
+    "background": "#2a1a22",
     "foreground": "#fbe9ef",
-    "black": "#503d46",
-    "red": "#e58d9c",
-    "green": "#98b86b",
-    "yellow": "#d1a257",
-    "blue": "#9da3ee",
-    "purple": "#dc8fb9",
-    "cyan": "#47bcd3",
-    "white": "#e8d6dc"
+    "black": "#3f2c36",
+    "red": "#f08fa0",
+    "green": "#a6cf86",
+    "yellow": "#e6c877",
+    "blue": "#a6acf0",
+    "purple": "#e59ac2",
+    "cyan": "#6fcfd6",
+    "white": "#ecd6dc"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

@@ -11,16 +11,16 @@
     "purple"
   ],
   "roles": {
-    "background": "#0a0a14",
-    "foreground": "#ff5fa2",
-    "black": "#231322",
-    "red": "#fd7b96",
-    "green": "#8fbd3f",
-    "yellow": "#e29b00",
-    "blue": "#989dff",
-    "purple": "#d488eb",
-    "cyan": "#00c3e6",
-    "white": "#e75794"
+    "background": "#120b1c",
+    "foreground": "#ece2f6",
+    "black": "#281f33",
+    "red": "#ff6f96",
+    "green": "#5fce9a",
+    "yellow": "#e6b84a",
+    "blue": "#8f8cff",
+    "purple": "#cf6fe0",
+    "cyan": "#34ccd6",
+    "white": "#d6cee6"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

@@ -11,16 +11,16 @@
     "moody"
   ],
   "roles": {
-    "background": "#0b0f1e",
-    "foreground": "#f4e04d",
-    "black": "#222423",
-    "red": "#fd7b96",
-    "green": "#00c98d",
-    "yellow": "#c1ad00",
-    "blue": "#76a7ff",
-    "purple": "#dd84e2",
-    "cyan": "#00caba",
-    "white": "#ddcb48"
+    "background": "#0b0e18",
+    "foreground": "#e6e9f6",
+    "black": "#1f2333",
+    "red": "#ff6f8a",
+    "green": "#4fce9a",
+    "yellow": "#e8c24a",
+    "blue": "#6f8cff",
+    "purple": "#d07ae0",
+    "cyan": "#34cce0",
+    "white": "#cdd2e6"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

@@ -11,16 +11,16 @@
     "icy"
   ],
   "roles": {
-    "background": "#28323e",
-    "foreground": "#f3f8fb",
-    "black": "#3c4651",
-    "red": "#bc979c",
-    "green": "#8caf9d",
-    "yellow": "#a9ad8c",
-    "blue": "#95b0c8",
-    "purple": "#b9a9c6",
-    "cyan": "#93bcc5",
-    "white": "#dfe4e8"
+    "background": "#eef4f8",
+    "foreground": "#2f4350",
+    "black": "#38505c",
+    "red": "#b45a58",
+    "green": "#4a8f7f",
+    "yellow": "#94812f",
+    "blue": "#2f7bb0",
+    "purple": "#7963a4",
+    "cyan": "#1f8aa0",
+    "white": "#cfe0e7"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

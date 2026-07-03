@@ -1,7 +1,7 @@
 // Role derivation + palette helpers (SPEC §6). A scheme stores ten semantic
 // roles (fg/bg + eight ANSI colors); this module derives a full role set from an
-// arbitrary palette (used to backfill the pre-roles seed schemes and to accept
-// legacy `colors` input in the contribution flow), plus the bright-ANSI and
+// arbitrary palette (used to accept legacy `colors` input in the contribution
+// flow), plus the bright-ANSI and
 // syntax-color mappings the editor-theme exports build on.
 import { hexToOklch, oklchToHex, luminance, mix, type Oklch } from "./color.ts";
 import { validateScheme, ROLE_KEYS, type Roles, type RoleKey, type Scheme, type Result } from "./validate.ts";

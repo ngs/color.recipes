@@ -11,16 +11,16 @@
     "cold"
   ],
   "roles": {
-    "background": "#11161d",
-    "foreground": "#e6eef2",
-    "black": "#262c32",
-    "red": "#e88c9c",
-    "green": "#5ec196",
-    "yellow": "#abb259",
-    "blue": "#67b2ed",
-    "purple": "#c196e1",
-    "cyan": "#39bed3",
-    "white": "#d1d8dd"
+    "background": "#0e1418",
+    "foreground": "#d8e6ea",
+    "black": "#222c30",
+    "red": "#d08a86",
+    "green": "#6fb59a",
+    "yellow": "#a8b884",
+    "blue": "#5fa8d0",
+    "purple": "#9f9ec4",
+    "cyan": "#34c6dc",
+    "white": "#c2d2d8"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

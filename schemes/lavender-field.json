@@ -11,16 +11,16 @@
     "calm"
   ],
   "roles": {
-    "background": "#2b2540",
-    "foreground": "#ece3f0",
-    "black": "#3e3852",
-    "red": "#d995a0",
-    "green": "#79bc9c",
-    "yellow": "#c8a46e",
-    "blue": "#a0a5df",
-    "purple": "#bd9cd1",
-    "cyan": "#68b9ca",
-    "white": "#d9d0de"
+    "background": "#1c182a",
+    "foreground": "#e8e2f4",
+    "black": "#302a40",
+    "red": "#dc8fa4",
+    "green": "#9ec48a",
+    "yellow": "#cfbf76",
+    "blue": "#9a9ce4",
+    "purple": "#c088d8",
+    "cyan": "#62c2cc",
+    "white": "#d2cce0"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

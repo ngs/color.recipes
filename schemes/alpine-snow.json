@@ -11,16 +11,16 @@
     "serene"
   ],
   "roles": {
-    "background": "#2b3a4a",
-    "foreground": "#f6f9fb",
-    "black": "#3f4d5c",
-    "red": "#bd979c",
-    "green": "#8caf9d",
-    "yellow": "#a9ad8b",
-    "blue": "#97afc9",
-    "purple": "#b9a8c6",
-    "cyan": "#92bcc5",
-    "white": "#e2e6e9"
+    "background": "#eaf1f6",
+    "foreground": "#33424f",
+    "black": "#3a4753",
+    "red": "#b1554e",
+    "green": "#4e8a63",
+    "yellow": "#9c7a24",
+    "blue": "#3e73a6",
+    "purple": "#7f5f9c",
+    "cyan": "#2e8791",
+    "white": "#c9d5dd"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

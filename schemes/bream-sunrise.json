@@ -11,16 +11,16 @@
     "seaside"
   ],
   "roles": {
-    "background": "#243a47",
+    "background": "#103038",
     "foreground": "#fdf3ea",
-    "black": "#3a4d57",
-    "red": "#ff7e72",
-    "green": "#00c98d",
-    "yellow": "#e29b00",
-    "blue": "#3ab3ff",
-    "purple": "#f17dc0",
-    "cyan": "#00c5df",
-    "white": "#e7e1da"
+    "black": "#26454d",
+    "red": "#ff8068",
+    "green": "#48c88f",
+    "yellow": "#e6b23c",
+    "blue": "#37b0e6",
+    "purple": "#ef82bd",
+    "cyan": "#23c6d6",
+    "white": "#dfe6e2"
   },
   "source": "ai",
   "createdAt": "2026-07-03",

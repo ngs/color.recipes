@@ -10,16 +10,16 @@
     "soft"
   ],
   "roles": {
-    "background": "#16261a",
-    "foreground": "#eef3d6",
-    "black": "#2c3b2d",
-    "red": "#fb864d",
-    "green": "#6ac361",
-    "yellow": "#acb418",
-    "blue": "#3ab3ff",
-    "purple": "#f17dc0",
-    "cyan": "#00caa9",
-    "white": "#d8dfc3"
+    "background": "#142014",
+    "foreground": "#e8f3df",
+    "black": "#29372a",
+    "red": "#e88a72",
+    "green": "#7fce74",
+    "yellow": "#cdcb5c",
+    "blue": "#7cbadf",
+    "purple": "#bda6df",
+    "cyan": "#57ccb0",
+    "white": "#d3e0cc"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

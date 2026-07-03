@@ -124,7 +124,7 @@ color.recipes/
 - **`roles`** is the single source of truth for every color (replaces the v1 free `colors` array). Ten `#RRGGBB` roles: `background`/`foreground` plus the eight ANSI colors (`black` `red` `green` `yellow` `blue` `purple` `cyan` `white`). They drive the gallery bars, the OG image, the swatch/code exports, and every editor-theme export. Bars/OG/SVG lay them out in terminal order (bg, black, …, white, fg).
 - `source` = `"ai" | "manual"`. `tags` = one or more lowercase ASCII tags. Filename = slug of `name` (with a suffix on collision).
 - **`author`** (optional) = the contributor's GitHub login (the owner for the seed set). **`pr`** (optional) = the upstream PR number that introduced the scheme; absent when it wasn't added via a PR. The app shows the author's avatar/profile link and a PR link when present.
-- The v1 → v2 migration (derive roles from the old palette; read the PR number from the introducing commit's `(#N)`) lives in `scripts/backfill-roles.ts`. `src/roles.ts` derives a full role set from any palette (also used to accept a legacy `colors` array in the contribution flow).
+- `src/roles.ts` derives a full role set from any palette (used to accept a legacy `colors` array in the contribution flow, and to complete a partial `roles` object). The one-shot v1 → v2 seed migration has been retired now that every scheme is stored in the roles model.
 - Validate with the JSON Schema (`schema/scheme.schema.json`) on **both CI and the client**.
 
 ## 7. AI contribution prompt (template, frozen)
