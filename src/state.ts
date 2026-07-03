@@ -83,10 +83,16 @@ export function toggleTag(raw: string): void {
 
 // ---------- URL: /<slug>[/code]?t=tag-a,tag-b ----------
 export function parseLocation(): { slug: string; tags: string[]; mode: ViewMode } {
-  const segs = decodeURIComponent(location.pathname.replace(/^\/+/, ""))
-    .trim()
-    .split("/")
-    .filter(Boolean);
+  const rawPath = location.pathname.replace(/^\/+/, "");
+  // decodeURIComponent throws on malformed percent-encoding (e.g. "%E0%"); fall
+  // back to the raw path so a bad URL can't crash routing on load/back-forward.
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(rawPath);
+  } catch {
+    decoded = rawPath;
+  }
+  const segs = decoded.trim().split("/").filter(Boolean);
   let mode: ViewMode = "bars";
   if (segs[segs.length - 1] === "code") {
     mode = "code";
