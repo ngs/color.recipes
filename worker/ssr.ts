@@ -18,19 +18,19 @@ export async function ssr(request: Request, env: Env, url: URL): Promise<Respons
     const htmlRes = await env.ASSETS.fetch(`${url.origin}/index.html`);
     let html = await htmlRes.text();
 
-    // Normalize path segments the same way the SPA's parseLocation() does: drop
-    // empty segments (so extra/trailing slashes are ignored) and a trailing
-    // "code" view segment, so "/slug", "/slug/", "/slug/code" and "/slug/code/"
-    // all resolve to the same scheme. Guard the decode against malformed
-    // percent-encoding (which throws) so we still inject per-scheme meta instead
-    // of falling back to the raw shell — matching parseLocation().
+    // Resolve the slug exactly as the SPA's parseLocation() does: strip leading
+    // slashes, decode (guarding malformed percent-encoding, which throws, so we
+    // still inject per-scheme meta instead of falling back to the raw shell),
+    // trim, then drop empty segments (extra/trailing slashes) and a trailing
+    // "code" view segment. Keeps SSR meta and SPA routing in lockstep.
+    const rawPath = url.pathname.replace(/^\/+/, "");
     let decodedPath: string;
     try {
-      decodedPath = decodeURIComponent(url.pathname);
+      decodedPath = decodeURIComponent(rawPath);
     } catch {
-      decodedPath = url.pathname;
+      decodedPath = rawPath;
     }
-    const segs = decodedPath.split("/").filter(Boolean);
+    const segs = decodedPath.trim().split("/").filter(Boolean);
     if (segs[segs.length - 1] === "code") segs.pop();
     const slug = segs.join("/");
     let scheme: IndexedScheme | undefined;

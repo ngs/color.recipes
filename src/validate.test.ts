@@ -41,6 +41,22 @@ describe("validate", () => {
     if (fromColors.ok) expect(Object.keys(fromColors.value.roles).length).toBe(10);
   });
 
+  it("completeScheme fills a partial roles object from the supplied hues", () => {
+    const fromPartial = completeScheme(
+      { name: "Half", tags: ["x"], roles: { background: "#04263B", foreground: "#EEF9FC" } },
+      "2026-01-01",
+    );
+    expect(fromPartial.ok).toBe(true);
+    if (fromPartial.ok) {
+      // The two supplied roles are preserved (lowercased); the other eight are derived.
+      expect(Object.keys(fromPartial.value.roles).length).toBe(10);
+      expect(fromPartial.value.roles.background).toBe("#04263b");
+      expect(fromPartial.value.roles.foreground).toBe("#eef9fc");
+    }
+    // Fewer than two valid hexes can't seed a palette.
+    expect(completeScheme({ name: "One", tags: ["x"], roles: { background: "#04263b" } }, "2026-01-01").ok).toBe(false);
+  });
+
   it("completeScheme rejects junk", () => {
     expect(completeScheme({ name: "", tags: [], roles: {} }, "2026-01-01").ok).toBe(false);
     expect(completeScheme("nope", "2026-01-01").ok).toBe(false);
