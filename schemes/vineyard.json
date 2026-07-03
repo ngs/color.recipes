@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Vineyard",
   "tags": [
     "vineyard",
@@ -9,13 +9,19 @@
     "wine",
     "vintage"
   ],
-  "colors": [
-    "#1f1418",
-    "#4a1f2e",
-    "#7a2f3a",
-    "#a85a44",
-    "#d4a36a"
-  ],
+  "roles": {
+    "background": "#201217",
+    "foreground": "#ecd2c4",
+    "black": "#362027",
+    "red": "#d24d5a",
+    "green": "#8ba34a",
+    "yellow": "#cf9740",
+    "blue": "#8a7fb8",
+    "purple": "#a85a8f",
+    "cyan": "#4fa891",
+    "white": "#d8c0b6"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

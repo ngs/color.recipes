@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Neon Nebula",
   "tags": [
     "space",
@@ -10,13 +10,20 @@
     "cosmic",
     "glow"
   ],
-  "colors": [
-    "#0a0612",
-    "#2a1a4a",
-    "#ff2e97",
-    "#2fe6e0",
-    "#e8e4f5"
-  ],
+  "roles": {
+    "background": "#0a0817",
+    "foreground": "#ece6f8",
+    "black": "#221d33",
+    "red": "#ff6f9c",
+    "green": "#4fd0a6",
+    "yellow": "#e0b84f",
+    "blue": "#7f8cff",
+    "purple": "#e070e0",
+    "cyan": "#2fd6e0",
+    "white": "#d6cee8"
+  },
   "source": "ai",
-  "createdAt": "2026-06-21"
+  "createdAt": "2026-06-21",
+  "author": "ngs",
+  "pr": 3
 }

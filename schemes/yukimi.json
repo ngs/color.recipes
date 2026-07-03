@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Yukimi",
   "tags": [
     "japanese",
@@ -10,13 +10,19 @@
     "serene",
     "indigo"
   ],
-  "colors": [
-    "#1b2a3a",
-    "#3a5a78",
-    "#7a93a8",
-    "#c3d2dc",
-    "#f2f6f8"
-  ],
+  "roles": {
+    "background": "#141a28",
+    "foreground": "#e2e6ee",
+    "black": "#28303e",
+    "red": "#c99098",
+    "green": "#82b39c",
+    "yellow": "#b8b884",
+    "blue": "#8298c8",
+    "purple": "#a89ac6",
+    "cyan": "#5fb6c0",
+    "white": "#cdd4de"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

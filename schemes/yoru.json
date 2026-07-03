@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Yoru",
   "tags": [
     "japanese",
@@ -9,13 +9,19 @@
     "minimal",
     "indigo"
   ],
-  "colors": [
-    "#0b1320",
-    "#1c2b3a",
-    "#2f4a5e",
-    "#56707f",
-    "#d7cdb8"
-  ],
+  "roles": {
+    "background": "#0c1220",
+    "foreground": "#d8d2e2",
+    "black": "#20263a",
+    "red": "#c98a9a",
+    "green": "#86b394",
+    "yellow": "#bcb47e",
+    "blue": "#8290cc",
+    "purple": "#a890c8",
+    "cyan": "#62b2c0",
+    "white": "#c2bccc"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

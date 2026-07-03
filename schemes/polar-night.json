@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Polar Night",
   "tags": [
     "winter",
@@ -9,13 +9,19 @@
     "moody",
     "serene"
   ],
-  "colors": [
-    "#07111f",
-    "#122a44",
-    "#1f4a6b",
-    "#3f7a9a",
-    "#cfe3ec"
-  ],
+  "roles": {
+    "background": "#0f141c",
+    "foreground": "#dbe1ea",
+    "black": "#232a34",
+    "red": "#c98a90",
+    "green": "#78b192",
+    "yellow": "#b0b478",
+    "blue": "#78a2cc",
+    "purple": "#a898c8",
+    "cyan": "#52b2be",
+    "white": "#c4ccd6"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

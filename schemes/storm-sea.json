@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Storm Sea",
   "tags": [
     "ocean",
@@ -9,13 +9,19 @@
     "cool",
     "dramatic"
   ],
-  "colors": [
-    "#0c1416",
-    "#1d3035",
-    "#36565a",
-    "#6c8a8c",
-    "#c2d2cf"
-  ],
+  "roles": {
+    "background": "#0d181e",
+    "foreground": "#dbe6ea",
+    "black": "#212d33",
+    "red": "#cf7a6e",
+    "green": "#6fae86",
+    "yellow": "#b0ac6a",
+    "blue": "#6f9ec4",
+    "purple": "#9f8fbe",
+    "cyan": "#4fa8b0",
+    "white": "#c3d0d4"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

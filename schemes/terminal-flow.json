@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Terminal Flow",
   "tags": [
     "geek",
@@ -10,13 +10,20 @@
     "green",
     "focus"
   ],
-  "colors": [
-    "#0d1117",
-    "#1f6f5c",
-    "#39d98a",
-    "#7b61ff",
-    "#e6f0ea"
-  ],
+  "roles": {
+    "background": "#0a1010",
+    "foreground": "#cfeecf",
+    "black": "#1c2620",
+    "red": "#d98a72",
+    "green": "#46d67a",
+    "yellow": "#b8cc55",
+    "blue": "#5fb0c4",
+    "purple": "#a495cf",
+    "cyan": "#35c8b0",
+    "white": "#bfe0c4"
+  },
   "source": "ai",
-  "createdAt": "2026-07-03"
+  "createdAt": "2026-07-03",
+  "author": "ngs",
+  "pr": 12
 }

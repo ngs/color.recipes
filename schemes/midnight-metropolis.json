@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Midnight Metropolis",
   "tags": [
     "city",
@@ -10,13 +10,19 @@
     "vibrant",
     "moody"
   ],
-  "colors": [
-    "#0b0f1e",
-    "#1b2a4a",
-    "#2bd2c4",
-    "#c84bd1",
-    "#f4e04d"
-  ],
+  "roles": {
+    "background": "#0b0e18",
+    "foreground": "#e6e9f6",
+    "black": "#1f2333",
+    "red": "#ff6f8a",
+    "green": "#4fce9a",
+    "yellow": "#e8c24a",
+    "blue": "#6f8cff",
+    "purple": "#d07ae0",
+    "cyan": "#34cce0",
+    "white": "#cdd2e6"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

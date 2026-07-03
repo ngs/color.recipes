@@ -16,8 +16,8 @@
 - **Cloudflare single origin**: one Worker with static assets. `/api/*` = OAuth + write proxy; everything else is static.
 - **Auth = OAuth Web flow + Worker** (not Device Flow). Token in an **httpOnly cookie** (never reaches the browser). fork/commit/PR also go through the Worker (token = option (i)).
 - **Reads are statically baked at build time** (`schemes/*.json` → `dist/index.json`). No runtime GitHub read API.
-- **Colors stored as hex**; convert to other color spaces for output. Schema: SPEC.md §6.
-- **AI prompt in English, default 5 colors.** The AI returns only name/tags/colors; the app fills version/source/createdAt (SPEC.md §7).
+- **Colors stored as hex** under ten named **roles** (fg/bg + 8 ANSI); convert to other color spaces for output. Schema (v2): SPEC.md §6.
+- **AI prompt in English.** The AI returns only name/tags/roles; the app fills version/source/createdAt and the Worker stamps author/pr (SPEC.md §7).
 - Zero operating cost, lightweight, no ads.
 
 ## How to proceed (if not started)

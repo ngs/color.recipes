@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Kaede",
   "tags": [
     "japanese",
@@ -9,13 +9,19 @@
     "vintage",
     "red"
   ],
-  "colors": [
-    "#241310",
-    "#6e1f1a",
-    "#a8392a",
-    "#cf7a3a",
-    "#e7c98f"
-  ],
+  "roles": {
+    "background": "#22120f",
+    "foreground": "#ecc98c",
+    "black": "#372019",
+    "red": "#e75f4a",
+    "green": "#93ac47",
+    "yellow": "#d79a2f",
+    "blue": "#8494c4",
+    "purple": "#c77aa0",
+    "cyan": "#45a892",
+    "white": "#d6bb86"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

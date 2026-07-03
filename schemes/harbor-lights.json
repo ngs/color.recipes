@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Harbor Lights",
   "tags": [
     "harbor",
@@ -9,13 +9,19 @@
     "moody",
     "warm"
   ],
-  "colors": [
-    "#101a26",
-    "#21384a",
-    "#3a5a6e",
-    "#6f8a96",
-    "#f0b86a"
-  ],
+  "roles": {
+    "background": "#101a24",
+    "foreground": "#e8ddc8",
+    "black": "#26313b",
+    "red": "#e88a6a",
+    "green": "#86ab70",
+    "yellow": "#dca94a",
+    "blue": "#6fa2cc",
+    "purple": "#b58fbe",
+    "cyan": "#4fb0bc",
+    "white": "#d0cdc2"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

@@ -8,6 +8,7 @@ import {
   activeTags,
   startSlug,
   navMode,
+  viewMode,
   parseLocation,
 } from "./state.ts";
 import type { SchemeIndex } from "./types.ts";
@@ -46,6 +47,7 @@ document.addEventListener(
 window.addEventListener("popstate", () => {
   const loc = parseLocation();
   navMode.value = "replace";
+  viewMode.value = loc.mode;
   startSlug.value = loc.slug;
   activeTags.value = loc.tags;
 });
@@ -53,6 +55,7 @@ window.addEventListener("popstate", () => {
 async function boot(): Promise<void> {
   const initial = parseLocation();
   navMode.value = "replace";
+  viewMode.value = initial.mode;
   startSlug.value = initial.slug;
   activeTags.value = initial.tags;
 

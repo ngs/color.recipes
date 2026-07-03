@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Icebound River",
   "tags": [
     "river",
@@ -10,13 +10,19 @@
     "calm",
     "blue"
   ],
-  "colors": [
-    "#13202a",
-    "#27424f",
-    "#4a6f7c",
-    "#8fb0b4",
-    "#dfeeee"
-  ],
+  "roles": {
+    "background": "#0f2029",
+    "foreground": "#e2f0f6",
+    "black": "#253742",
+    "red": "#cf9490",
+    "green": "#79bbaa",
+    "yellow": "#b4c088",
+    "blue": "#66b8e2",
+    "purple": "#a6a8d6",
+    "cyan": "#48c4d0",
+    "white": "#cde0e8"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

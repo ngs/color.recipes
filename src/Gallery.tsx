@@ -7,6 +7,8 @@ import { useState, useEffect, useRef, useLayoutEffect, useCallback } from "preac
 import {
   activeTags,
   navMode,
+  viewMode,
+  setViewMode,
   applyTheme,
   setUrl,
   setTitle,
@@ -14,15 +16,24 @@ import {
   toggleTag,
   ROTATE_MS,
 } from "./state.ts";
+import { editorBusy } from "./editorState.ts";
 import type { IndexedScheme } from "./types.ts";
-import { FormatMenu } from "./FormatMenu.tsx";
+import { roleColors } from "./validate.ts";
+import { DownloadMenu } from "./DownloadMenu.tsx";
 import { ValuesOverlay } from "./ValuesOverlay.tsx";
+import { CodeEditor } from "./CodeEditor.tsx";
+import { SchemeList } from "./SchemeList.tsx";
+import { SchemeCredit } from "./SchemeCredit.tsx";
 import { Icon, ICONS } from "./icons.tsx";
 import { RollingText } from "./RollingText.tsx";
-import { FORMATS, triggerDownload } from "./export.ts";
+import { FORMAT_GROUPS, triggerDownload } from "./export.ts";
 
-// Single-file (text) formats are the ones that can be copied as a snippet.
-const COPY_FORMATS = FORMATS.filter((f) => !f.binary);
+// Download offers every format grouped; copy offers only the text (non-binary)
+// formats, same grouping.
+const COPY_GROUPS = FORMAT_GROUPS.map((g) => ({
+  label: g.label,
+  formats: g.formats.filter((f) => !f.binary),
+})).filter((g) => g.formats.length > 0);
 // Web Share API is progressive — only show the button where it exists.
 const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
 // Clipboard copy is only offered in a secure context; otherwise the copy menu is
@@ -61,7 +72,7 @@ function Layer({ scheme, instant }: { scheme: IndexedScheme; instant?: boolean }
   }, []);
   return (
     <div class={instant ? "layer is-instant" : "layer"} ref={ref}>
-      {scheme.colors.map((hex, i) => (
+      {roleColors(scheme).map((hex, i) => (
         <div key={i} class="swatch" style={{ background: hex }} />
       ))}
     </div>
@@ -102,10 +113,12 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
   // the stuck state). Only arm it where a real hover exists; on touch we never
   // pause, and tapping Prev/Next still restarts the dwell.
   const canHover = window.matchMedia("(hover: hover)").matches;
-  const paused = hovered || focused || drag !== null;
+  const paused = hovered || focused || drag !== null || editorBusy.value;
   // Bumped on every scheme change; used as the progress-bar key so the dwell
   // animation restarts (and as the single clock that drives auto-rotation).
   const [rotation, setRotation] = useState(0);
+  // The "{n} schemes" browser overlay.
+  const [listOpen, setListOpen] = useState(false);
 
   // First scheme: theme + URL + title. navMode says whether this mount came from
   // a manual action (push a history entry) or load/back-forward (replace).
@@ -164,6 +177,19 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
   const onPrev = (): void => go(-1);
   const onNext = (): void => go(1);
 
+  // Jump straight to a scheme picked from the browser overlay.
+  const jumpTo = (scheme: IndexedScheme): void => {
+    const i = order.indexOf(scheme);
+    if (i < 0) return;
+    posRef.current = i;
+    setUrl(scheme.slug, activeTags.peek(), true);
+    show(scheme);
+    setListOpen(false);
+  };
+
+  const toggleView = (): void =>
+    setViewMode(viewMode.value === "code" ? "bars" : "code", current.slug, activeTags.peek());
+
   const onShare = (): void => {
     const url = new URL(location.href);
     url.searchParams.set("utm_source", "share");
@@ -210,6 +236,7 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
     };
 
     const onStart = (e: TouchEvent): void => {
+      if (viewMode.peek() === "code") return; // the editor owns touch in code mode
       if (g.settling || e.touches.length !== 1 || orderRef.current.length <= 1) return;
       // Leave taps on the overlays (chips, controls, values) to those handlers.
       if ((e.target as Element | null)?.closest(".caption, .spaces, .counter")) return;
@@ -337,12 +364,16 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
       }
     : {};
 
+  const isCode = viewMode.value === "code";
+
   return (
-    <div class="stage" ref={stageRef}>
-      {drag ? (
+    <div class={isCode ? "stage stage--code" : "stage"} ref={stageRef}>
+      {isCode ? (
+        <CodeEditor scheme={current} />
+      ) : drag ? (
         <>
           <div class="layer drag-base">
-            {drag.base.colors.map((hex, i) => (
+            {roleColors(drag.base).map((hex, i) => (
               <div key={i} class="swatch" style={{ background: hex }} />
             ))}
           </div>
@@ -351,7 +382,7 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
             ref={topRef}
             style={{ "--t": String(drag.initialT) } as JSX.CSSProperties}
           >
-            {drag.top.colors.map((hex, i) => (
+            {roleColors(drag.top).map((hex, i) => (
               <div key={i} class="swatch" style={{ background: hex }} />
             ))}
           </div>
@@ -407,6 +438,7 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
             );
           })}
         </div>
+        <SchemeCredit scheme={current} />
         <div class="controls">
           <div class="pager">
             <button
@@ -419,9 +451,15 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
             >
               <Icon def={ICONS.chevronLeft} />
             </button>
-            <span class="pos">
+            <button
+              type="button"
+              class="pos"
+              aria-label="Browse all schemes"
+              data-tooltip="Browse all"
+              onClick={() => setListOpen(true)}
+            >
               {order.indexOf(current) + 1} / {order.length}
-            </span>
+            </button>
             <button
               type="button"
               class="ctl"
@@ -433,23 +471,32 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
               <Icon def={ICONS.chevronRight} />
             </button>
           </div>
-          <FormatMenu
+          <button
+            type="button"
+            class="ctl"
+            aria-label={isCode ? "Show palette" : "Show code"}
+            data-tooltip={isCode ? "Palette" : "Code"}
+            onClick={toggleView}
+          >
+            <Icon def={isCode ? ICONS.columns : ICONS.code} />
+          </button>
+          <DownloadMenu
             icon={ICONS.download}
             title="Download"
             variant="menu--download"
-            formats={FORMATS}
+            groups={FORMAT_GROUPS}
             onPick={(f) => {
               const { filename, blob } = f.generate(current);
               triggerDownload(filename, blob);
             }}
           />
           {canCopy && (
-            <FormatMenu
+            <DownloadMenu
               icon={ICONS.clipboard}
               title="Copy to clipboard"
               variant="menu--copy"
               confirmIcon={ICONS.check}
-              formats={COPY_FORMATS}
+              groups={COPY_GROUPS}
               onPick={async (f) => {
                 const { blob } = f.generate(current);
                 await navigator.clipboard.writeText(await blob.text());
@@ -463,8 +510,13 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
           )}
         </div>
       </div>
-      <div class="counter">{counterText}</div>
-      <ValuesOverlay scheme={current} pauseProps={pauseProps} />
+      <button type="button" class="counter" onClick={() => setListOpen(true)}>
+        {counterText}
+      </button>
+      {!isCode && <ValuesOverlay scheme={current} pauseProps={pauseProps} />}
+      {listOpen && (
+        <SchemeList schemes={order} current={current} onPick={jumpTo} onClose={() => setListOpen(false)} />
+      )}
     </div>
   );
 }

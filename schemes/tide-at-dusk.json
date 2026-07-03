@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Tide at Dusk",
   "tags": [
     "ocean",
@@ -10,13 +10,19 @@
     "vibrant",
     "dreamy"
   ],
-  "colors": [
-    "#1b2540",
-    "#3a4a7a",
-    "#8a5a8a",
-    "#e07a6a",
-    "#f6c98a"
-  ],
+  "roles": {
+    "background": "#17182e",
+    "foreground": "#f2d9c0",
+    "black": "#2c2b40",
+    "red": "#ff7f6e",
+    "green": "#8fc06f",
+    "yellow": "#e2b04c",
+    "blue": "#7f9ce0",
+    "purple": "#e07ec0",
+    "cyan": "#3fc0cf",
+    "white": "#ddc7be"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

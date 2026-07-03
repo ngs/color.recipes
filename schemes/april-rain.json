@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "April Rain",
   "tags": [
     "spring",
@@ -10,13 +10,19 @@
     "cool",
     "calm"
   ],
-  "colors": [
-    "#1e2a24",
-    "#3c5a4a",
-    "#6f9a7e",
-    "#b2cdb4",
-    "#e8f1e6"
-  ],
+  "roles": {
+    "background": "#17231d",
+    "foreground": "#e6efe6",
+    "black": "#2b382f",
+    "red": "#e69080",
+    "green": "#7ec489",
+    "yellow": "#cbc06a",
+    "blue": "#7fb6d8",
+    "purple": "#bba0d6",
+    "cyan": "#63c1b0",
+    "white": "#cdd8cd"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

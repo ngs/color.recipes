@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Skyline Glow",
   "tags": [
     "city",
@@ -10,13 +10,19 @@
     "gradient",
     "dramatic"
   ],
-  "colors": [
-    "#2a1a2e",
-    "#5e2a4a",
-    "#a8425a",
-    "#e07a4f",
-    "#f4c97a"
-  ],
+  "roles": {
+    "background": "#1a1220",
+    "foreground": "#f6dcc4",
+    "black": "#2f2130",
+    "red": "#ff7a5e",
+    "green": "#a6b84a",
+    "yellow": "#f0a83c",
+    "blue": "#8f8cd8",
+    "purple": "#db78b0",
+    "cyan": "#40bcb4",
+    "white": "#e4c8b6"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

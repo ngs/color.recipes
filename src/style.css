@@ -985,3 +985,440 @@ textarea {
     max-width: none;
   }
 }
+
+/* ---------- role name column (values overlay) ---------- */
+.spaces td.role-name {
+  color: var(--muted);
+  padding-right: 10px;
+  cursor: default;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- attribution (author + PR) ---------- */
+.credit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.credit-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg);
+  text-decoration: none;
+  opacity: 0.82;
+}
+
+.credit-author:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.credit-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 15%, transparent);
+}
+
+.credit-pr {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg);
+  text-decoration: none;
+  opacity: 0.82;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.credit-pr:hover {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.credit-pr-icon {
+  font-size: 0.78em;
+}
+
+/* ---------- pager position + counter as buttons ---------- */
+.pos {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.pos:hover {
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+.counter {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.counter:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+/* ---------- grouped download / copy menu ---------- */
+.menu-grouped {
+  min-width: 236px;
+}
+
+.menu-grouped > .menu-group {
+  padding: 0;
+  cursor: default;
+}
+
+.menu-grouped > .menu-group:hover {
+  background: transparent;
+  color: inherit;
+}
+
+.menu-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.menu-group-head:hover {
+  opacity: 1;
+  background: color-mix(in srgb, #fff 8%, transparent);
+}
+
+.grp-caret {
+  font-size: 9px;
+  transition: transform 0.15s ease;
+}
+
+.grp-caret--open {
+  transform: rotate(90deg);
+}
+
+.menu-sub {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-sub li {
+  padding: 7px 12px 7px 28px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menu-sub li:hover,
+.menu-sub li:focus-visible {
+  background: var(--accent);
+  color: var(--accent-fg);
+  outline: none;
+}
+
+/* ---------- code editor view ---------- */
+.stage--code {
+  background: var(--bg);
+}
+
+.code-editor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ed-bg);
+  color: var(--ed-fg);
+  transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-editor {
+    transition: none;
+  }
+}
+
+.code-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));
+  z-index: 2;
+}
+
+.code-lang {
+  appearance: none;
+  -webkit-appearance: none;
+  background: color-mix(in srgb, var(--ed-fg) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ed-fg) 18%, transparent);
+  color: var(--ed-fg);
+  border-radius: 8px;
+  padding: 6px 26px 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.8s ease, background-color 0.8s ease, border-color 0.8s ease;
+}
+
+.code-lang:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.code-lang option {
+  color: #111;
+  background: #fff;
+}
+
+.code-toolbar .select-chevron {
+  color: var(--ed-fg);
+  transition: color 0.8s ease;
+}
+
+.code-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--ed-fg) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ed-fg) 18%, transparent);
+  color: var(--ed-fg);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.8s ease, background-color 0.8s ease, border-color 0.8s ease;
+}
+
+.code-reset:hover {
+  background: color-mix(in srgb, var(--ed-fg) 16%, transparent);
+}
+
+.code-scroll {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.code-pre,
+.code-input {
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 4px 18px 44vh;
+  border: 0;
+  font-family: "source-code-variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variation-settings: "wght" 320;
+  font-size: 13.5px;
+  line-height: 1.6;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.code-pre {
+  z-index: 0;
+  pointer-events: none;
+  color: var(--ed-fg);
+  transition: color 0.8s ease;
+}
+
+/* highlight.js token classes -> the scheme's syntax roles (set as CSS vars on
+   .code-editor). Colors ease when the scheme rotates. */
+.code-pre .hljs {
+  color: var(--ed-fg);
+  background: transparent;
+}
+
+.code-pre [class^="hljs-"],
+.code-pre [class*=" hljs-"] {
+  transition: color 0.8s ease;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--sx-comment);
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-section,
+.hljs-doctag {
+  color: var(--sx-keyword);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-meta .hljs-string {
+  color: var(--sx-string);
+}
+
+.hljs-number {
+  color: var(--sx-number);
+}
+
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet {
+  color: var(--sx-constant);
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-selector-class,
+.hljs-selector-id,
+.hljs-selector-pseudo {
+  color: var(--sx-func);
+}
+
+.hljs-built_in,
+.hljs-type,
+.hljs-title.class_,
+.hljs-name {
+  color: var(--sx-type);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-selector-attr,
+.hljs-meta {
+  color: var(--sx-property);
+}
+
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params {
+  color: var(--sx-variable);
+}
+
+.hljs-operator,
+.hljs-punctuation,
+.hljs-tag {
+  color: var(--sx-operator);
+}
+
+.code-input {
+  z-index: 1;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--ed-fg);
+  resize: none;
+  outline: none;
+  transition: caret-color 0.8s ease;
+}
+
+.code-input::selection {
+  background: color-mix(in srgb, var(--ed-fg) 26%, transparent);
+}
+
+/* ---------- scheme browser overlay ---------- */
+.scheme-list {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.scheme-list-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px calc(20px + env(safe-area-inset-right)) 14px calc(20px + env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line);
+}
+
+.scheme-list-title {
+  font-size: 14px;
+  color: var(--fg);
+}
+
+.scheme-grid {
+  flex: 1;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  padding: 16px calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom))
+    calc(16px + env(safe-area-inset-left));
+}
+
+.scheme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+  color: var(--fg);
+  cursor: pointer;
+  text-align: left;
+}
+
+.scheme-card:hover {
+  border-color: var(--accent);
+}
+
+.scheme-card--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.scheme-card-strip {
+  display: flex;
+  height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.scheme-card-strip > span {
+  flex: 1;
+}
+
+.scheme-card-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scheme-card-tags {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

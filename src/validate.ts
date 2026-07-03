@@ -8,27 +8,69 @@
 //
 // Keep the rules below in sync with scheme.schema.json.
 
-export interface Scheme {
-  version: 1;
-  name: string;
-  tags: string[];
-  colors: string[];
-  source: "ai" | "manual";
-  createdAt: string;
+// The ten semantic roles every scheme carries (SPEC §6). fg/bg plus the eight
+// normal ANSI colors — the single source of truth for the gallery bars, the
+// swatch/OG exports, and every editor-theme export.
+export const ROLE_KEYS = [
+  "background",
+  "foreground",
+  "black",
+  "red",
+  "green",
+  "yellow",
+  "blue",
+  "purple",
+  "cyan",
+  "white",
+] as const;
+export type RoleKey = (typeof ROLE_KEYS)[number];
+export type Roles = Record<RoleKey, string>;
+
+// Order the roles are laid out as the gallery's full-bleed strip (and the OG
+// image / SVG swatches): a terminal palette read left-to-right, dark bg on the
+// left, light fg on the right, the six chromatic hues in the middle.
+export const ROLE_ORDER: RoleKey[] = [
+  "background",
+  "black",
+  "red",
+  "green",
+  "yellow",
+  "blue",
+  "purple",
+  "cyan",
+  "white",
+  "foreground",
+];
+
+/** The scheme's roles in {@link ROLE_ORDER} (the displayed/exported palette). */
+export function roleColors(scheme: { roles: Roles }): string[] {
+  return ROLE_ORDER.map((k) => scheme.roles[k]);
 }
 
-/** The subset the AI is asked to return (SPEC §7); the app fills the rest. */
-export type AiInput = Pick<Scheme, "name" | "tags" | "colors">;
+export interface Scheme {
+  version: 2;
+  name: string;
+  tags: string[];
+  roles: Roles;
+  source: "ai" | "manual";
+  createdAt: string;
+  /** GitHub login of the contributor (owner for the seed set). Optional. */
+  author?: string;
+  /** Upstream PR number that introduced the scheme. Absent for the seed set. */
+  pr?: number;
+}
+
+export const SCHEME_VERSION = 2;
 
 export const TAG_RE = /^[a-z0-9][a-z0-9-]*$/;
 export const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+// GitHub username: 1-39 chars, alphanumeric or single internal hyphens.
+export const GH_LOGIN_RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 
 export const NAME_MAX = 80;
 export const TAG_MAX = 32;
 export const TAGS_MAX = 16;
-export const COLORS_MIN = 2;
-export const COLORS_MAX = 12;
 
 export interface Ok<T> {
   ok: true;
@@ -62,36 +104,22 @@ function checkTags(tags: unknown, errors: string[]): void {
   }
 }
 
-function checkColors(colors: unknown, errors: string[]): void {
-  if (!Array.isArray(colors) || colors.length < COLORS_MIN || colors.length > COLORS_MAX) {
-    errors.push(`"colors" must be an array of ${COLORS_MIN}-${COLORS_MAX} hex strings`);
+function checkRoles(roles: unknown, errors: string[]): void {
+  if (!isObject(roles)) {
+    errors.push(`"roles" must be an object with ${ROLE_KEYS.length} color roles`);
     return;
   }
-  for (const c of colors) {
+  for (const key of ROLE_KEYS) {
+    const c = roles[key];
     if (typeof c !== "string" || !HEX_RE.test(c)) {
-      errors.push(`color ${JSON.stringify(c)} must be #RRGGBB`);
+      errors.push(`role "${key}" must be #RRGGBB`);
     }
   }
-}
-
-/** Validate the AI-returned subset (name/tags/colors). */
-export function validateAiInput(input: unknown): Result<AiInput> {
-  const errors: string[] = [];
-  if (!isObject(input)) {
-    return { ok: false, errors: ["expected a JSON object"] };
+  for (const key of Object.keys(roles)) {
+    if (!(ROLE_KEYS as readonly string[]).includes(key)) {
+      errors.push(`unexpected role ${JSON.stringify(key)}`);
+    }
   }
-  checkName(input.name, errors);
-  checkTags(input.tags, errors);
-  checkColors(input.colors, errors);
-  if (errors.length) return { ok: false, errors };
-  return {
-    ok: true,
-    value: {
-      name: (input.name as string).trim(),
-      tags: input.tags as string[],
-      colors: (input.colors as string[]).map((c) => c.toLowerCase()),
-    },
-  };
 }
 
 /** Validate a complete scheme object (the shape stored in schemes/*.json). */
@@ -100,18 +128,27 @@ export function validateScheme(input: unknown): Result<Scheme> {
   if (!isObject(input)) {
     return { ok: false, errors: ["expected a JSON object"] };
   }
-  if (input.version !== 1) errors.push(`"version" must be 1`);
+  if (input.version !== SCHEME_VERSION) errors.push(`"version" must be ${SCHEME_VERSION}`);
   checkName(input.name, errors);
   checkTags(input.tags, errors);
-  checkColors(input.colors, errors);
+  checkRoles(input.roles, errors);
   if (input.source !== "ai" && input.source !== "manual") {
     errors.push(`"source" must be "ai" or "manual"`);
   }
   if (typeof input.createdAt !== "string" || !DATE_RE.test(input.createdAt)) {
     errors.push(`"createdAt" must be a YYYY-MM-DD date`);
   }
+  if (input.author !== undefined && (typeof input.author !== "string" || !GH_LOGIN_RE.test(input.author))) {
+    errors.push(`"author" must be a GitHub login`);
+  }
+  if (
+    input.pr !== undefined &&
+    (typeof input.pr !== "number" || !Number.isInteger(input.pr) || input.pr < 1)
+  ) {
+    errors.push(`"pr" must be a positive integer`);
+  }
   // Reject unknown keys (mirrors additionalProperties: false).
-  const allowed = new Set(["version", "name", "tags", "colors", "source", "createdAt"]);
+  const allowed = new Set(["version", "name", "tags", "roles", "source", "createdAt", "author", "pr"]);
   for (const key of Object.keys(input)) {
     if (!allowed.has(key)) errors.push(`unexpected property ${JSON.stringify(key)}`);
   }

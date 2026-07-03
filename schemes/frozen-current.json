@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Frozen Current",
   "tags": [
     "river",
@@ -9,13 +9,19 @@
     "icy",
     "blue"
   ],
-  "colors": [
-    "#15242b",
-    "#2c4a55",
-    "#5d8a92",
-    "#a9cdcf",
-    "#e8f2f1"
-  ],
+  "roles": {
+    "background": "#0c1a22",
+    "foreground": "#dcecf2",
+    "black": "#21323b",
+    "red": "#c98d8a",
+    "green": "#74b3a4",
+    "yellow": "#aeb884",
+    "blue": "#62b0dc",
+    "purple": "#a2a2cf",
+    "cyan": "#48bcca",
+    "white": "#c6dae2"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

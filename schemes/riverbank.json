@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Riverbank",
   "tags": [
     "river",
@@ -9,13 +9,19 @@
     "calm",
     "natural"
   ],
-  "colors": [
-    "#1c2a1a",
-    "#3f5b2e",
-    "#6f8f4a",
-    "#b9c98a",
-    "#f1ead0"
-  ],
+  "roles": {
+    "background": "#14201c",
+    "foreground": "#e4efe4",
+    "black": "#293833",
+    "red": "#df8a6e",
+    "green": "#82c584",
+    "yellow": "#c4c063",
+    "blue": "#6fb6cf",
+    "purple": "#b49dd0",
+    "cyan": "#4ec3b2",
+    "white": "#ccd8cf"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Dune Dusk",
   "tags": [
     "desert",
@@ -10,13 +10,19 @@
     "bold",
     "vintage"
   ],
-  "colors": [
-    "#241410",
-    "#5e2f1f",
-    "#a85a30",
-    "#d98e4f",
-    "#f0d29a"
-  ],
+  "roles": {
+    "background": "#241410",
+    "foreground": "#f1d6a2",
+    "black": "#3a251b",
+    "red": "#f07a4e",
+    "green": "#b0a53f",
+    "yellow": "#e6a52c",
+    "blue": "#8f8ac4",
+    "purple": "#d47aa4",
+    "cyan": "#3fb39a",
+    "white": "#e0c592"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

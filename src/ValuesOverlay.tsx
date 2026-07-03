@@ -4,8 +4,22 @@ import type { JSX } from "preact";
 import { selectedSpace } from "./state.ts";
 import { FORMATTERS, type ColorSpace } from "./color.ts";
 import type { IndexedScheme } from "./types.ts";
+import { ROLE_ORDER, type RoleKey } from "./validate.ts";
 import { Icon, ICONS } from "./icons.tsx";
 import { RollingText } from "./RollingText.tsx";
+
+const ROLE_LABELS: Record<RoleKey, string> = {
+  background: "bg",
+  foreground: "fg",
+  black: "black",
+  red: "red",
+  green: "green",
+  yellow: "yellow",
+  blue: "blue",
+  purple: "purple",
+  cyan: "cyan",
+  white: "white",
+};
 
 const SPACES: ColorSpace[] = ["hex", "rgb", "hsl", "oklch", "cmyk"];
 const SPACE_LABELS: Record<ColorSpace, string> = {
@@ -49,15 +63,17 @@ export function ValuesOverlay({
       </div>
       <table>
         <tbody>
-          {scheme.colors.map((hex, i) => {
+          {ROLE_ORDER.map((role) => {
+            const hex = scheme.roles[role];
             const text = FORMATTERS[space](hex);
             const copy = () => void navigator.clipboard.writeText(text).catch(() => {});
             return (
-              // Keyed by position so the row persists and its value rolls.
-              <tr key={i}>
+              // Keyed by role so the row persists and its value rolls.
+              <tr key={role}>
                 <td class="dot">
                   <span class="sw" style={{ background: hex }} />
                 </td>
+                <td class="role-name">{ROLE_LABELS[role]}</td>
                 {canCopy ? (
                   <td
                     data-tooltip="Click to copy"

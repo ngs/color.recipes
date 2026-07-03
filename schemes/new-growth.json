@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "New Growth",
   "tags": [
     "forest",
@@ -9,13 +9,19 @@
     "vibrant",
     "soft"
   ],
-  "colors": [
-    "#16261a",
-    "#2f5a32",
-    "#5fae57",
-    "#a8d28a",
-    "#eef3d6"
-  ],
+  "roles": {
+    "background": "#142014",
+    "foreground": "#e8f3df",
+    "black": "#29372a",
+    "red": "#e88a72",
+    "green": "#7fce74",
+    "yellow": "#cdcb5c",
+    "blue": "#7cbadf",
+    "purple": "#bda6df",
+    "cyan": "#57ccb0",
+    "white": "#d3e0cc"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

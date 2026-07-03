@@ -13,6 +13,10 @@ import {
   faArrowDownToBracket,
   faClipboard,
   faShareFromSquare,
+  faCode,
+  faTableColumns,
+  faRotateLeft,
+  faTableCells,
 } from "@fortawesome/pro-solid-svg-icons";
 import { faSwatchbook } from "@fortawesome/pro-regular-svg-icons";
 
@@ -29,6 +33,10 @@ export const ICONS = {
   download: faArrowDownToBracket,
   clipboard: faClipboard,
   share: faShareFromSquare,
+  code: faCode, // switch to code editor
+  columns: faTableColumns, // switch to palette bars
+  rotate: faRotateLeft, // reset code to sample
+  grid: faTableCells, // scheme list
   swatchbook: faSwatchbook, // brand mark (regular)
 };
 

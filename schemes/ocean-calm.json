@@ -1,8 +1,26 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Ocean Calm",
-  "tags": ["cool", "calm", "ocean", "blue", "serene"],
-  "colors": ["#0b1f2a", "#16586b", "#2a9d8f", "#8ecae6", "#edf6f9"],
+  "tags": [
+    "cool",
+    "calm",
+    "ocean",
+    "blue",
+    "serene"
+  ],
+  "roles": {
+    "background": "#0c1e2a",
+    "foreground": "#e6f2f6",
+    "black": "#21343e",
+    "red": "#df8a78",
+    "green": "#74bd94",
+    "yellow": "#c0b96a",
+    "blue": "#58a8e0",
+    "purple": "#ab9bd6",
+    "cyan": "#3ec0c4",
+    "white": "#cfdee2"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

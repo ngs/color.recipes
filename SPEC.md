@@ -28,8 +28,8 @@ Contribution flow (when there are zero matches):
 - **Token handling = option (i)**: the **Worker keeps the token in an httpOnly cookie and proxies fork/commit/PR** (the token never reaches the browser).
 - **Hosting = Cloudflare, single origin**: **one Worker with static assets** (`/api/*` = OAuth + write proxy, everything else = static serving). Same origin enables an **httpOnly / Secure / SameSite=Lax first-party cookie** with no CORS.
 - **Reads are statically baked at build time** (`schemes/*.json` → `public/index.json` + a tag index; no runtime GitHub read API).
-- **Colors stored as hex**; convert to other color spaces (hex/rgb/hsl/oklch) client-side for display/export.
-- **AI prompt in English, default 5 colors.**
+- **Colors stored as hex** under ten named **roles** (fg/bg + 8 ANSI); convert to other color spaces (hex/rgb/hsl/oklch) client-side for display/export.
+- **AI prompt in English; returns `name`/`tags`/`roles`.**
 - **Post-freeze refinements** (path routing, SSR + OG images, fork-owner selection, Pliant font, SEO files): see §12.
 
 ## 3. Hard constraints
@@ -96,50 +96,67 @@ color.recipes/
 ```
 - The Cloudflare **zone, email (Google Workspace), and www redirect** are managed via Terraform in `ngs/littleapps-cloudflare-terraform`. The **Worker custom domain + its DNS** are managed by `wrangler` (the app owns its routing).
 
-## 6. Scheme JSON schema (MVP, frozen)
+## 6. Scheme JSON schema (v2, frozen — roles model)
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "name": "Sunset Retro",
   "tags": ["warm", "retro", "sunset"],
-  "colors": ["#2b2118", "#c0392b", "#e67e22", "#f1c40f", "#ecf0f1"],
+  "roles": {
+    "background": "#2b2118",
+    "foreground": "#ecf0f1",
+    "black": "#3e362e",
+    "red": "#ff7a66",
+    "green": "#8ebd35",
+    "yellow": "#d1a500",
+    "blue": "#979bff",
+    "purple": "#f678c2",
+    "cyan": "#00cca9",
+    "white": "#d9dbdb"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs",
+  "pr": 42
 }
 ```
-- `colors` = an ordered array of hex strings (MVP; default 5). `role` (bg/fg/accent) may later be added as `colors:[{hex,role}]`, but MVP keeps a plain array.
+- **`roles`** is the single source of truth for every color (replaces the v1 free `colors` array). Ten `#RRGGBB` roles: `background`/`foreground` plus the eight ANSI colors (`black` `red` `green` `yellow` `blue` `purple` `cyan` `white`). They drive the gallery bars, the OG image, the swatch/code exports, and every editor-theme export. Bars/OG/SVG lay them out in terminal order (bg, black, …, white, fg).
 - `source` = `"ai" | "manual"`. `tags` = one or more lowercase ASCII tags. Filename = slug of `name` (with a suffix on collision).
+- **`author`** (optional) = the contributor's GitHub login (the owner for the seed set). **`pr`** (optional) = the upstream PR number that introduced the scheme; absent when it wasn't added via a PR. The app shows the author's avatar/profile link and a PR link when present.
+- `src/roles.ts` derives a full role set from any palette (used to accept a legacy `colors` array in the contribution flow, and to complete a partial `roles` object). The one-shot v1 → v2 seed migration has been retired now that every scheme is stored in the roles model.
 - Validate with the JSON Schema (`schema/scheme.schema.json`) on **both CI and the client**.
 
 ## 7. AI contribution prompt (template, frozen)
 
-Design rule: **the AI returns only `name`/`tags`/`colors` as JSON; the app fills in `version`/`source`/`createdAt`** (never let the AI invent the date; avoids format drift). Fill `{{tags}}` with the searched tags and `{{count}}` with the color count (default **5**). **Language: English.**
+Design rule: **the AI returns only `name`/`tags`/`roles` as JSON; the app fills in `version`/`source`/`createdAt`** (and the Worker stamps `author`/`pr` at submit). Fill `{{tags}}` with the searched tags. **Language: English.**
 
 ```
-You are a color palette curator. Create ONE color scheme that fits these tags.
+You are a color palette curator. Create ONE editor / terminal color scheme that fits these tags.
 
 Tags: {{tags}}
 
-Requirements:
-- {{count}} harmonious colors forming a usable palette: include at least one light
-  and one dark color (so it works for background/foreground), plus 1-2 accents.
-- Keep the colors perceptually balanced: vary lightness deliberately, avoid muddy
-  or clashing combinations.
-- Each color as #RRGGBB hex.
-- "name": a short, evocative English name for the palette.
+Return a single JSON object with:
+- "name": a short, evocative English name for the scheme.
 - "tags": lowercase English tags (include the given tags, add 2-5 more for
   mood / hue / use-case), 5-8 total.
-- Output ONLY the JSON below. No prose, no markdown code fences, no comments.
+- "roles": an object of #RRGGBB hex colors with EXACTLY these keys:
+    "background", "foreground",
+    "black", "red", "green", "yellow", "blue", "purple", "cyan", "white"
+  It must work as an editor theme: "background" and "foreground" contrast
+  strongly; the eight ANSI colors (black…white) are legible on the background
+  and clearly distinct in hue (red reddish, green greenish, and so on).
 
-{"name":"...","tags":["..."],"colors":["#......","#......","#......","#......","#......"]}
+Output ONLY the JSON below. No prose, no markdown code fences, no comments.
+
+{"name":"...","tags":["..."],"roles":{"background":"#......","foreground":"#......","black":"#......","red":"#......","green":"#......","yellow":"#......","blue":"#......","purple":"#......","cyan":"#......","white":"#......"}}
 ```
 
 ### App-side normalization (paste → preview)
 1. **Strip code fences** (even if the model wraps it in ```json) and trim, then `JSON.parse`.
-2. Keep only `name`/`tags`/`colors`; the app adds **`version:1` / `source:"ai"` / `createdAt:<today>`**.
-3. **Validate against the JSON Schema** (shared client + Worker): non-empty `name`; `tags` = one or more lowercase ASCII; `colors` = valid `#RRGGBB`, length 2-12.
-4. Preview (swatches + name + tags + multi-color-space output) → on OK, `POST /api/submit` (filename = slug of `name`).
+2. Keep only `name`/`tags`/`roles`; the app adds **`version:2` / `source:"ai"` / `createdAt:<today>`**. A pasted legacy `colors` array (or a partial `roles`) is completed by derivation (`src/roles.ts`).
+3. **Validate against the JSON Schema** (shared client + Worker): non-empty `name`; `tags` = one or more lowercase ASCII; `roles` = all ten `#RRGGBB`.
+4. Preview (role swatches + name + tags) → on OK, `POST /api/submit` (filename = slug of `name`). The Worker commits the file with `author`, then records `pr` in a second commit on the branch.
 
 ## 8. Worker endpoints
 
@@ -165,7 +182,9 @@ Requirements:
 - Tag search (multiple, ANDed). State lives in the **URL path + query**: `/<slug>?t=tag-a,tag-b` (path = displayed scheme). Manual changes `pushState`, auto-rotation `replaceState`, `popstate` restores.
 - Per-scheme **SSR meta** (title / description / Open Graph / Twitter) and a build-time **palette OG image**; `robots.txt` + `sitemap.xml` + `llms.txt` expose every scheme URL.
 - Zero-match contribution flow (generate/copy prompt → paste/preview JSON → login → **choose fork owner + name** → fork + PR).
-- Keep each color as hex; convert to multiple color spaces (hex/rgb/hsl/oklch) and **export in 10 developer formats**.
+- Keep each color as hex; convert to multiple color spaces (hex/rgb/hsl/oklch/cmyk) and **export in three grouped families**: **Swatches** (SVG, Photoshop `.aco`), **Code** (JSON/CSS/SCSS/Android/Xcode assets/Swift/MUI/Ant Design/Tailwind), and **Editor Theme** (macOS Terminal, iTerm2, Windows Terminal, Ghostty, Alacritty, Vim/Neovim, VS Code, Visual Studio, Xcode, JetBrains `.icls`, Sublime Text, Nova).
+- **Gallery view toggle** (in the URL path): `/<slug>` shows the animated role bars; `/<slug>/code` shows a live code-editor preview of the scheme applied to per-language sample code (editable; language + custom code persist in localStorage; syntax colors ease on rotation). Clicking the **“{n} schemes”** counter opens a browser grid of the filtered set.
+- **Attribution**: each scheme shows its author (GitHub avatar + profile) and, when contributed via PR, a link to that PR.
 
 ## 10. Non-goals
 

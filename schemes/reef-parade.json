@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Reef Parade",
   "tags": [
     "tropical",
@@ -10,13 +10,20 @@
     "vibrant",
     "ocean"
   ],
-  "colors": [
-    "#0b3a4a",
-    "#1fa8a0",
-    "#ffc94d",
-    "#ff6b4a",
-    "#eaf6f2"
-  ],
+  "roles": {
+    "background": "#08262e",
+    "foreground": "#e6f6f4",
+    "black": "#1f3d42",
+    "red": "#ff6f6a",
+    "green": "#3fce8f",
+    "yellow": "#f2c740",
+    "blue": "#34b4e6",
+    "purple": "#e879c8",
+    "cyan": "#1fcccf",
+    "white": "#cfe8e6"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs",
+  "pr": 2
 }

@@ -15,11 +15,23 @@ describe("Contribution", () => {
     const json = JSON.stringify({
       name: "Deep Tide",
       tags: ["ocean", "blue", "calm"],
-      colors: ["#04263b", "#0a6c8a", "#2aa7c4", "#9fd8e6", "#eef9fc"],
+      roles: {
+        background: "#04263b",
+        foreground: "#eef9fc",
+        black: "#0b1020",
+        red: "#e06c75",
+        green: "#98c379",
+        yellow: "#e5c07b",
+        blue: "#61afef",
+        purple: "#c678dd",
+        cyan: "#56b6c2",
+        white: "#dcdfe4",
+      },
     });
     await fireEvent.input(ta, { target: { value: json } });
     await fireEvent.click(getByText("Preview"));
-    expect(container.querySelectorAll(".preview-swatches > div").length).toBe(5);
+    // The ten role colors are previewed as swatches.
+    expect(container.querySelectorAll(".preview-swatches > div").length).toBe(10);
     expect(container.querySelector(".notice")?.className).toContain("ok");
 
     await fireEvent.input(ta, { target: { value: "{ not json" } });

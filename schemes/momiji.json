@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Momiji",
   "tags": [
     "japanese",
@@ -10,13 +10,19 @@
     "vintage",
     "cozy"
   ],
-  "colors": [
-    "#2b1a14",
-    "#7a2e1d",
-    "#b5552c",
-    "#d98e3f",
-    "#e8d3a8"
-  ],
+  "roles": {
+    "background": "#241611",
+    "foreground": "#e8d3a8",
+    "black": "#38271d",
+    "red": "#de6a4c",
+    "green": "#9aac4b",
+    "yellow": "#d59a34",
+    "blue": "#8093c2",
+    "purple": "#c47c9e",
+    "cyan": "#48a890",
+    "white": "#d5c199"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

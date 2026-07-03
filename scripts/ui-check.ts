@@ -173,35 +173,70 @@ try {
   const url7 = await page.evaluate(() => location.pathname + location.search);
   check("URL reflects scheme slug + tag filter", /^\/[\w.-]+\?t=winter$/.test(url7), `url=${url7}`);
 
-  // 8. export menu + downloads (gallery is on screen from step 7)
+  // 8. grouped export menu + downloads (gallery is on screen from step 7)
   await page.locator("#app .menu--download > .ctl").click();
   await pause(40);
-  const formatCount = await page.locator(".menu--download .menu-list li").count();
-  check("download menu lists multiple formats", formatCount >= 8, `formats=${formatCount}`);
+  const formatCount = await page.locator(".menu--download .menu-sub li").count();
+  check("download menu lists many formats", formatCount >= 20, `formats=${formatCount}`);
 
+  // The Code group is collapsed by default — expand it, then download CSS.
+  await page.locator(".menu--download .menu-group-head", { hasText: /^Code$/ }).click();
+  await pause(40);
   const [cssDownload] = await Promise.all([
     page.waitForEvent("download"),
-    page.locator(".menu--download .menu-list li", { hasText: /^CSS variables$/ }).click(),
+    page.locator(".menu--download .menu-sub li", { hasText: /^CSS variables$/ }).click(),
   ]);
   check("CSS export downloads a .css file", cssDownload.suggestedFilename().endsWith(".css"), cssDownload.suggestedFilename());
 
+  // Reopen (the group stays expanded) and download the Xcode asset zip.
   await page.locator("#app .menu--download > .ctl").click();
   await pause(40);
   const [xcDownload] = await Promise.all([
     page.waitForEvent("download"),
-    page.locator(".menu--download .menu-list li", { hasText: "Xcode" }).click(),
+    page.locator(".menu--download .menu-sub li", { hasText: "Xcode color assets" }).click(),
   ]);
-  check("Xcode export downloads a .zip", xcDownload.suggestedFilename().endsWith(".zip"), xcDownload.suggestedFilename());
+  check("Xcode assets export downloads a .zip", xcDownload.suggestedFilename().endsWith(".zip"), xcDownload.suggestedFilename());
+
+  // An Editor Theme export (macOS Terminal) downloads a .terminal file.
+  await page.locator("#app .menu--download > .ctl").click();
+  await pause(40);
+  await page.locator(".menu--download .menu-group-head", { hasText: "Editor Theme" }).click();
+  await pause(40);
+  const [termDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator(".menu--download .menu-sub li", { hasText: /^macOS Terminal$/ }).click(),
+  ]);
+  check("macOS Terminal export downloads a .terminal", termDownload.suggestedFilename().endsWith(".terminal"), termDownload.suggestedFilename());
 
   // 9. copy menu excludes binary formats (count derived from FORMATS, so adding
   //    more binary formats later doesn't make this assertion brittle)
-  const copyCount = await page.locator(".menu--copy .menu-list li").count();
+  const copyCount = await page.locator(".menu--copy .menu-sub li").count();
   const expectedCopy = FORMATS.filter((f) => !f.binary).length;
   check(
     "copy menu omits binary formats",
     copyCount === expectedCopy,
     `copy=${copyCount} expected=${expectedCopy} download=${formatCount}`,
   );
+
+  // 10. toggle to the code editor (URL gains /code) and back to the bars
+  await page.locator('#app [aria-label="Show code"]').click();
+  await pause(80);
+  check("code toggle shows the editor", (await page.locator("#app .code-editor").count()) === 1);
+  const urlCode = await page.evaluate(() => location.pathname + location.search);
+  check("code view URL ends with /code", /\/code\?t=winter$/.test(urlCode), `url=${urlCode}`);
+  await page.locator('#app [aria-label="Show palette"]').click();
+  await pause(80);
+  check("palette toggle restores the bars", (await page.locator("#app .code-editor").count()) === 0);
+
+  // 11. the "{n} schemes" browser opens and picking a card jumps to a scheme
+  await page.locator("#app .counter").click();
+  await pause(60);
+  check("scheme list opens", (await page.locator("#app .scheme-list").count()) === 1);
+  const cards = await page.locator("#app .scheme-card").count();
+  check("scheme list shows cards", cards >= 1, `cards=${cards}`);
+  await page.locator("#app .scheme-card").first().click();
+  await pause(60);
+  check("picking a card closes the list", (await page.locator("#app .scheme-list").count()) === 0);
 } finally {
   await browser.close();
   server.close();

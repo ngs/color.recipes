@@ -4,7 +4,7 @@
 // modules — this file is only state + the URL/theme side-effects that drive it.
 import { signal, computed } from "@preact/signals";
 import type { IndexedScheme, SchemeIndex } from "./types.ts";
-import { readableText, luminance, hexToOklch, mix, type ColorSpace } from "./color.ts";
+import { readableText, hexToOklch, mix, type ColorSpace } from "./color.ts";
 import { faviconDataUri } from "./brand.ts";
 
 export const ROTATE_MS = 6000;
@@ -20,6 +20,11 @@ export const activeTags = signal<string[]>([]);
 
 /** Color space shown in the values overlay; persists across scheme rotation. */
 export const selectedSpace = signal<ColorSpace>("hex");
+
+/** Gallery view: the palette bars or the live code editor. Driven by the URL
+ *  (`/<slug>` = bars, `/<slug>/code` = editor), so links carry the mode. */
+export type ViewMode = "bars" | "code";
+export const viewMode = signal<ViewMode>("bars");
 
 /** Slug to start the gallery on (deep link / back-forward); cleared after use. */
 export const startSlug = signal<string>("");
@@ -76,19 +81,43 @@ export function toggleTag(raw: string): void {
   else addTag(tag);
 }
 
-// ---------- URL: /<slug>?t=tag-a,tag-b ----------
-export function parseLocation(): { slug: string; tags: string[] } {
-  const slug = decodeURIComponent(location.pathname.replace(/^\/+/, "")).trim();
+// ---------- URL: /<slug>[/code]?t=tag-a,tag-b ----------
+export function parseLocation(): { slug: string; tags: string[]; mode: ViewMode } {
+  const rawPath = location.pathname.replace(/^\/+/, "");
+  // decodeURIComponent throws on malformed percent-encoding (e.g. "%E0%"); fall
+  // back to the raw path so a bad URL can't crash routing on load/back-forward.
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(rawPath);
+  } catch {
+    decoded = rawPath;
+  }
+  const segs = decoded.trim().split("/").filter(Boolean);
+  let mode: ViewMode = "bars";
+  if (segs[segs.length - 1] === "code") {
+    mode = "code";
+    segs.pop();
+  }
+  const slug = segs.join("/");
   const raw = new URLSearchParams(location.search).get("t") ?? "";
   const tags = [...new Set(raw.split(/[,+\s]+/).map(normalizeTag).filter(Boolean))];
-  return { slug, tags };
+  return { slug, tags, mode };
 }
 
 export function setUrl(slug: string, tags: string[], push: boolean): void {
-  const path = `/${slug}${tags.length ? `?t=${tags.join(",")}` : ""}`;
+  // The view mode lives in the path so links carry it (bars vs /code).
+  const base = slug ? `/${slug}${viewMode.peek() === "code" ? "/code" : ""}` : "/";
+  const path = `${base}${tags.length ? `?t=${tags.join(",")}` : ""}`;
   if (location.pathname + location.search === path) return;
   if (push) history.pushState(null, "", path);
   else history.replaceState(null, "", path);
+}
+
+/** Switch bars <-> code and rewrite the URL for the current scheme (push). */
+export function setViewMode(mode: ViewMode, slug: string, tags: string[]): void {
+  if (viewMode.value === mode) return;
+  viewMode.value = mode;
+  setUrl(slug, tags, true);
 }
 
 export function setTitle(scheme?: IndexedScheme): void {
@@ -105,13 +134,19 @@ export function shuffle<T>(items: T[]): T[] {
 }
 
 // ---------- theming ----------
-// The UI chrome adopts the displayed scheme's palette: darkest -> --bg, lightest
-// -> --fg, most-chromatic -> --accent.
+// The UI chrome adopts the displayed scheme's roles: background -> --bg,
+// foreground -> --fg, and the most-chromatic ANSI color -> --accent.
 export function applyTheme(scheme: IndexedScheme): void {
-  const byLum = [...scheme.colors].sort((a, b) => luminance(a) - luminance(b));
-  const bg = byLum[0];
-  const fg = byLum[byLum.length - 1];
-  const accent = [...scheme.colors].sort((a, b) => hexToOklch(b).c - hexToOklch(a).c)[0];
+  const { background: bg, foreground: fg } = scheme.roles;
+  const ansi = [
+    scheme.roles.red,
+    scheme.roles.green,
+    scheme.roles.yellow,
+    scheme.roles.blue,
+    scheme.roles.purple,
+    scheme.roles.cyan,
+  ];
+  const accent = [...ansi].sort((a, b) => hexToOklch(b).c - hexToOklch(a).c)[0];
   const r = document.documentElement.style;
   r.setProperty("--bg", bg);
   r.setProperty("--fg", fg);

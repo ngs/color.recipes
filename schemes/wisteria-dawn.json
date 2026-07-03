@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Wisteria Dawn",
   "tags": [
     "blossom",
@@ -10,13 +10,20 @@
     "gentle",
     "fresh"
   ],
-  "colors": [
-    "#2e2840",
-    "#8c6bb1",
-    "#c8a8e0",
-    "#a3d9b1",
-    "#f6f1fa"
-  ],
+  "roles": {
+    "background": "#1e1a2c",
+    "foreground": "#ece6f6",
+    "black": "#322c42",
+    "red": "#e690a0",
+    "green": "#9ec888",
+    "yellow": "#d8c374",
+    "blue": "#9a9ce8",
+    "purple": "#c48fe0",
+    "cyan": "#5fc6cf",
+    "white": "#d6cfe4"
+  },
   "source": "ai",
-  "createdAt": "2026-06-23"
+  "createdAt": "2026-06-23",
+  "author": "ngs",
+  "pr": 8
 }

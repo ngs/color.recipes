@@ -78,6 +78,35 @@ export function hexToOklch(hex: string): Oklch {
   return { l: okL, c, h };
 }
 
+const clamp01 = (n: number): number => (n < 0 ? 0 : n > 1 ? 1 : n);
+
+function linearToSrgb(c: number): number {
+  const cn = clamp01(c);
+  return cn <= 0.0031308 ? cn * 12.92 : 1.055 * Math.pow(cn, 1 / 2.4) - 0.055;
+}
+
+/** OKLCH -> #RRGGBB (inverse of {@link hexToOklch}); out-of-gamut colors are
+ *  clamped per-channel in sRGB. L in 0-1, c is chroma, h in degrees. */
+export function oklchToHex({ l, c, h }: Oklch): string {
+  const hr = (h * Math.PI) / 180;
+  const a = c * Math.cos(hr);
+  const b = c * Math.sin(hr);
+
+  const l_ = l + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = l - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = l - 0.0894841775 * a - 1.291485548 * b;
+
+  const lc = l_ * l_ * l_;
+  const mc = m_ * m_ * m_;
+  const sc = s_ * s_ * s_;
+
+  const r = 4.0767416621 * lc - 3.3077115913 * mc + 0.2309699292 * sc;
+  const g = -1.2684380046 * lc + 2.6097574011 * mc - 0.3413193965 * sc;
+  const bl = -0.0041960863 * lc - 0.7034186147 * mc + 1.707614701 * sc;
+
+  return `#${toHex(linearToSrgb(r) * 255)}${toHex(linearToSrgb(g) * 255)}${toHex(linearToSrgb(bl) * 255)}`;
+}
+
 const round = (n: number, d = 0): number => {
   const f = 10 ** d;
   return Math.round(n * f) / f;

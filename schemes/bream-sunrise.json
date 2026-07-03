@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Bream Sunrise",
   "tags": [
     "island",
@@ -10,13 +10,20 @@
     "warm",
     "seaside"
   ],
-  "colors": [
-    "#243a47",
-    "#2e9aa8",
-    "#f5a65b",
-    "#f27a6e",
-    "#fdf3ea"
-  ],
+  "roles": {
+    "background": "#103038",
+    "foreground": "#fdf3ea",
+    "black": "#26454d",
+    "red": "#ff8068",
+    "green": "#48c88f",
+    "yellow": "#e6b23c",
+    "blue": "#37b0e6",
+    "purple": "#ef82bd",
+    "cyan": "#23c6d6",
+    "white": "#dfe6e2"
+  },
   "source": "ai",
-  "createdAt": "2026-07-03"
+  "createdAt": "2026-07-03",
+  "author": "ngs",
+  "pr": 10
 }

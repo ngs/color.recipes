@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Coral Horizon",
   "tags": [
     "ocean",
@@ -10,13 +10,19 @@
     "pink",
     "dreamy"
   ],
-  "colors": [
-    "#1d2444",
-    "#4a3a6e",
-    "#9a4a7a",
-    "#e26a6a",
-    "#ffc98c"
-  ],
+  "roles": {
+    "background": "#171a30",
+    "foreground": "#ffd6b0",
+    "black": "#2c2c44",
+    "red": "#ff7a80",
+    "green": "#7fc082",
+    "yellow": "#f0b24c",
+    "blue": "#7f9ce4",
+    "purple": "#f07ac0",
+    "cyan": "#3fc2d6",
+    "white": "#eac9b6"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

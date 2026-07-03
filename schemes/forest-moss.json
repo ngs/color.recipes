@@ -1,8 +1,26 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Forest Moss",
-  "tags": ["green", "forest", "earthy", "calm", "natural"],
-  "colors": ["#1b2415", "#2f3e1f", "#5a7a37", "#a3b18a", "#e9edc9"],
+  "tags": [
+    "green",
+    "forest",
+    "earthy",
+    "calm",
+    "natural"
+  ],
+  "roles": {
+    "background": "#16200f",
+    "foreground": "#e6edcf",
+    "black": "#2b3420",
+    "red": "#d47a5a",
+    "green": "#86bd63",
+    "yellow": "#bcb84f",
+    "blue": "#7fb0c9",
+    "purple": "#b592c4",
+    "cyan": "#4fbf9d",
+    "white": "#cdd6b4"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

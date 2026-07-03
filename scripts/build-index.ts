@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, basename, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
-import { validateScheme, slugify } from "../src/validate.ts";
+import { validateScheme, slugify, roleColors } from "../src/validate.ts";
 import { hexToRgb } from "../src/color.ts";
 import type { IndexedScheme, SchemeIndex } from "../src/types.ts";
 
@@ -53,7 +53,7 @@ function buildLlms(schemes: IndexedScheme[]): string {
 // Open Graph image: the palette as vertical bands (no text — the name is in og:title).
 function writeOgImage(scheme: IndexedScheme): void {
   const png = new PNG({ width: OG_WIDTH, height: OG_HEIGHT });
-  const colors = scheme.colors.map(hexToRgb);
+  const colors = roleColors(scheme).map(hexToRgb);
   const bandWidth = OG_WIDTH / colors.length;
   for (let x = 0; x < OG_WIDTH; x++) {
     const { r, g, b } = colors[Math.min(colors.length - 1, Math.floor(x / bandWidth))];

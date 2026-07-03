@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Neon Tokyo Midnight",
   "tags": [
     "night",
@@ -11,13 +11,20 @@
     "cyan",
     "moody"
   ],
-  "colors": [
-    "#0b0b14",
-    "#1c1740",
-    "#ff2e88",
-    "#00e5ff",
-    "#f2ebff"
-  ],
+  "roles": {
+    "background": "#0b0b16",
+    "foreground": "#f2ebff",
+    "black": "#221f2e",
+    "red": "#ff6f92",
+    "green": "#34cc94",
+    "yellow": "#e0a83c",
+    "blue": "#8f8cff",
+    "purple": "#f070c4",
+    "cyan": "#2fc6e6",
+    "white": "#d8d2e8"
+  },
   "source": "ai",
-  "createdAt": "2026-06-23"
+  "createdAt": "2026-06-23",
+  "author": "youmi-ngs",
+  "pr": 9
 }

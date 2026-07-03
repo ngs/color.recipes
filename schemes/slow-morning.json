@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Slow Morning",
   "tags": [
     "coffee",
@@ -10,13 +10,19 @@
     "earthy",
     "brown"
   ],
-  "colors": [
-    "#1c1410",
-    "#3e2a1e",
-    "#6e4a32",
-    "#a07a52",
-    "#d9c2a0"
-  ],
+  "roles": {
+    "background": "#211913",
+    "foreground": "#e8d9c4",
+    "black": "#362a20",
+    "red": "#cf7a5e",
+    "green": "#9aa565",
+    "yellow": "#d0a24f",
+    "blue": "#8298b0",
+    "purple": "#b78fa0",
+    "cyan": "#5aa792",
+    "white": "#d6c6b2"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }
