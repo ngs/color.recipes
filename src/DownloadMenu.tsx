@@ -82,6 +82,8 @@ export function DownloadMenu({
               <button
                 type="button"
                 class="menu-group-head"
+                role="menuitem"
+                aria-haspopup="true"
                 aria-expanded={isOpen}
                 onClick={(e) => {
                   e.stopPropagation();

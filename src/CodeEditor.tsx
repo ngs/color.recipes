@@ -52,6 +52,16 @@ export function CodeEditor({ scheme }: { scheme: IndexedScheme }) {
   }, [focused, typing]);
   useEffect(() => () => void (editorBusy.value = false), []);
 
+  // Clear the debounce timers on unmount so a pending timeout can't fire after
+  // the code view is torn down (stale setTyping / unexpected storage write).
+  useEffect(
+    () => () => {
+      if (typingTimer.current) clearTimeout(typingTimer.current);
+      if (saveTimer.current) clearTimeout(saveTimer.current);
+    },
+    [],
+  );
+
   const s = syntaxColors(scheme.roles);
   // A trailing newline keeps the highlight layer as tall as the textarea. Until
   // the grammars finish loading, show escaped plain text.
