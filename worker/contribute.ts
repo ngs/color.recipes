@@ -125,6 +125,7 @@ export async function submit(request: Request, env: Env): Promise<Response> {
 
   // 2. Upstream default branch.
   const upstreamRes = await gh(token, "GET", `/repos/${upstreamOwner}/${upstreamRepo}`);
+  if (!upstreamRes.ok) return json({ error: await ghError(upstreamRes, "read upstream repo") }, 502);
   const upstream = (await upstreamRes.json()) as { default_branch: string };
   const baseBranch = upstream.default_branch;
 
