@@ -161,7 +161,7 @@ function macTerminal(scheme: IndexedScheme): { filename: string; blob: Blob } {
     `\t<key>type</key>\n\t<string>Window Settings</string>\n` +
     `\t<key>ProfileCurrentVersion</key>\n\t<real>2.0699999999999998</real>\n` +
     `${body}\n</dict>\n</plist>\n`;
-  return { filename: `${scheme.name}.terminal`, blob: textBlob(xml, "application/xml") };
+  return { filename: `${scheme.slug}.terminal`, blob: textBlob(xml, "application/xml") };
 }
 
 // ---------- Windows Terminal ----------
@@ -426,7 +426,7 @@ function visualStudio(scheme: IndexedScheme): { filename: string; blob: Blob } {
     `\t<ApplicationIdentity version="17.0"/>\n` +
     `\t<ToolsOptions>\n` +
     `\t\t<ToolsOptionsCategory name="Environment" RegisteredName="Environment">\n` +
-    `\t\t\t<ToolsOptionsSubCategory name="FontsAndColors" RegisteredName="FontsAndColors" PackageName="{DE7...}">\n` +
+    `\t\t\t<ToolsOptionsSubCategory name="FontsAndColors" RegisteredName="FontsAndColors" PackageName="Visual Studio Environment Package">\n` +
     `\t\t\t\t<FontsAndColors Version="2.0">\n` +
     `\t\t\t\t\t<Categories>\n` +
     `\t\t\t\t\t\t<Category GUID="{75A05685-00A8-4DED-BAE5-E7A50BFA929A}" FontName="Consolas" FontSize="10" CharSet="1" FontIsDefault="Yes">\n` +
@@ -487,7 +487,7 @@ function xcodeTheme(scheme: IndexedScheme): { filename: string; blob: Blob } {
     `\t<key>DVTConsoleDebuggerOutputTextColor</key>\n\t<string>${xcColor(roles.green)}</string>\n` +
     `\t<key>DVTSourceTextSyntaxColors</key>\n\t<dict>\n${syntaxDict}\n\t</dict>\n` +
     `</dict>\n</plist>\n`;
-  return { filename: `${scheme.name}.xccolortheme`, blob: textBlob(xml, "application/xml") };
+  return { filename: `${scheme.slug}.xccolortheme`, blob: textBlob(xml, "application/xml") };
 }
 
 // ---------- JetBrains (.icls) ----------
