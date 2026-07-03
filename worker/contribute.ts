@@ -115,7 +115,12 @@ export async function submit(request: Request, env: Env): Promise<Response> {
   const meRes = await gh(token, "GET", "/user");
   if (!meRes.ok) return json({ error: "could not read GitHub user" }, 502);
   const me = (await meRes.json()) as { login: string };
-  const authored = { ...scheme, author: me.login };
+  // Never trust a client-supplied author/pr: the Worker stamps author here, and
+  // pr is added only in the follow-up commit from the real PR creation response.
+  // (If that best-effort commit fails, the file carries no pr — never a spoofed
+  // one.)
+  const { author: _author, pr: _pr, ...schemeFields } = scheme;
+  const authored = { ...schemeFields, author: me.login };
   const content = JSON.stringify(authored, null, 2) + "\n";
 
   // 2. Upstream default branch.
