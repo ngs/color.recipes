@@ -47,7 +47,10 @@ describe("export FORMATS", () => {
 
   it("aco / xcassets are binary and excluded from the copy list", () => {
     expect(byId("aco").binary).toBe(true);
+    expect(byId("xcassets").binary).toBe(true);
     expect(byId("xcassets").generate(scheme).filename).toMatch(/\.zip$/);
-    expect(FORMATS.filter((f) => !f.binary).some((f) => f.id === "aco")).toBe(false);
+    const copyable = FORMATS.filter((f) => !f.binary);
+    expect(copyable.some((f) => f.id === "aco")).toBe(false);
+    expect(copyable.some((f) => f.id === "xcassets")).toBe(false);
   });
 });

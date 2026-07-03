@@ -18,8 +18,13 @@ export async function ssr(request: Request, env: Env, url: URL): Promise<Respons
     const htmlRes = await env.ASSETS.fetch(`${url.origin}/index.html`);
     let html = await htmlRes.text();
 
-    // Strip a trailing /code (the code-editor view) so the slug still resolves.
-    const slug = decodeURIComponent(url.pathname.replace(/^\/+/, "")).replace(/\/code$/, "");
+    // Normalize path segments the same way the SPA's parseLocation() does: drop
+    // empty segments (so extra/trailing slashes are ignored) and a trailing
+    // "code" view segment, so "/slug", "/slug/", "/slug/code" and "/slug/code/"
+    // all resolve to the same scheme.
+    const segs = decodeURIComponent(url.pathname).split("/").filter(Boolean);
+    if (segs[segs.length - 1] === "code") segs.pop();
+    const slug = segs.join("/");
     let scheme: IndexedScheme | undefined;
     if (slug) {
       const idxRes = await env.ASSETS.fetch(`${url.origin}/index.json`);

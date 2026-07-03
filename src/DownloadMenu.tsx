@@ -29,8 +29,11 @@ export function DownloadMenu({
 }) {
   const [open, setOpen] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  // Which group sections are expanded; the first opens by default.
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({ [groups[0]?.label]: true });
+  // Which group sections are expanded; the first opens by default. Lazy init and
+  // guard the empty-groups case so we never create an "undefined" key.
+  const [expanded, setExpanded] = useState<Record<string, boolean>>(() =>
+    groups[0] ? { [groups[0].label]: true } : {},
+  );
 
   useEffect(() => {
     if (!open) return;
