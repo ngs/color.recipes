@@ -250,7 +250,7 @@ export const CODE_FORMATS: ExportFormat[] = [
       }).join("\n");
       return {
         filename: `${s.slug}.swift`,
-        blob: textBlob(`import SwiftUI\n\n// ${s.name} — color.recipes\nextension Color {\n${ext}\n}\n`, "text/x-swift"),
+        blob: textBlob(`import SwiftUI\n\n// ${commentText(s.name)} — color.recipes\nextension Color {\n${ext}\n}\n`, "text/x-swift"),
       };
     },
   },
@@ -261,7 +261,7 @@ export const CODE_FORMATS: ExportFormat[] = [
       const r = s.roles;
       const body =
         `import { createTheme } from '@mui/material/styles';\n\n` +
-        `// ${s.name} — color.recipes\n` +
+        `// ${commentText(s.name)} — color.recipes\n` +
         `export const ${camel(s.slug)}Theme = createTheme({\n` +
         `  palette: {\n` +
         `    primary: { main: '${r.blue}' },\n` +
@@ -283,7 +283,7 @@ export const CODE_FORMATS: ExportFormat[] = [
       const r = s.roles;
       const body =
         `import type { ThemeConfig } from 'antd';\n\n` +
-        `// ${s.name} — color.recipes\n` +
+        `// ${commentText(s.name)} — color.recipes\n` +
         `export const ${camel(s.slug)}Theme: ThemeConfig = {\n` +
         `  token: {\n` +
         `    colorPrimary: '${r.blue}',\n` +
@@ -303,7 +303,7 @@ export const CODE_FORMATS: ExportFormat[] = [
     generate: (s) => {
       const entries = ROLE_ORDER.map((role) => `          ${role}: '${s.roles[role]}',`).join("\n");
       const body =
-        `// ${s.name} — color.recipes\n` +
+        `// ${commentText(s.name)} — color.recipes\n` +
         `module.exports = {\n  theme: {\n    extend: {\n      colors: {\n        ${camel(s.slug)}: {\n${entries}\n        },\n      },\n    },\n  },\n};\n`;
       return { filename: `${s.slug}.tailwind.js`, blob: textBlob(body, "text/javascript") };
     },

@@ -24,6 +24,12 @@ const rgb01 = (hex: string): { r: number; g: number; b: number } => {
   const { r, g, b } = hexToRgb(hex);
   return { r: r / 255, g: g / 255, b: b / 255 };
 };
+// Neutralize newlines / comment terminators when embedding an untrusted scheme
+// name in a generated comment (#, ", /* */): names are only length-validated, so
+// a newline or "*/" could inject lines into the exported theme. Mirrors
+// export.ts's commentText.
+const commentText = (s: string): string =>
+  s.replace(/[\r\n]+/g, " ").replace(/--+/g, "-").replace(/\*\//g, "* /").trim();
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -206,7 +212,7 @@ function ghostty(scheme: IndexedScheme): { filename: string; blob: Blob } {
     .map((hex, i) => `palette = ${i}=${upperHex(hex)}`)
     .join("\n");
   const body =
-    `# ${scheme.name} — color.recipes\n` +
+    `# ${commentText(scheme.name)} — color.recipes\n` +
     `background = ${upperHex(roles.background)}\n` +
     `foreground = ${upperHex(roles.foreground)}\n` +
     `cursor-color = ${upperHex(u.cursor)}\n` +
@@ -223,7 +229,7 @@ function alacritty(scheme: IndexedScheme): { filename: string; blob: Blob } {
   const b = ansiBright(roles);
   const q = (hex: string): string => `"${upperHex(hex)}"`;
   const body =
-    `# ${scheme.name} — color.recipes\n\n` +
+    `# ${commentText(scheme.name)} — color.recipes\n\n` +
     `[colors.primary]\n` +
     `background = ${q(roles.background)}\n` +
     `foreground = ${q(roles.foreground)}\n\n` +
@@ -266,7 +272,7 @@ function vim(scheme: IndexedScheme): { filename: string; blob: Blob } {
     .map((hex) => `'${hex}'`)
     .join(", ");
   const lines = [
-    `" ${scheme.name} — color.recipes`,
+    `" ${commentText(scheme.name)} — color.recipes`,
     `set background=${dark ? "dark" : "light"}`,
     `hi clear`,
     `if exists("syntax_on")`,
@@ -608,7 +614,7 @@ function nova(scheme: IndexedScheme): { filename: string; blob: Blob } {
       .map(([k, val]) => `  ${k}: ${val};`)
       .join("\n")}\n}`;
   const css = [
-    `/* ${scheme.name} — color.recipes */`,
+    `/* ${commentText(scheme.name)} — color.recipes */`,
     rule("meta", { "-theme-interface-style": isDark(roles) ? "dark" : "light" }),
     rule("meta.document", { "background-color": roles.background }),
     rule("meta.text", { color: roles.foreground }),
