@@ -10,16 +10,16 @@
     "cozy"
   ],
   "roles": {
-    "background": "#1c1610",
-    "foreground": "#d8c48a",
-    "black": "#2f271c",
-    "red": "#eb9066",
-    "green": "#96b95f",
-    "yellow": "#c8a742",
-    "blue": "#9ca1f8",
-    "purple": "#e389bb",
-    "cyan": "#35c4a9",
-    "white": "#c5b37e"
+    "background": "#1e1611",
+    "foreground": "#ecd8ab",
+    "black": "#342a20",
+    "red": "#e2724a",
+    "green": "#9bab3e",
+    "yellow": "#d99a26",
+    "blue": "#6f8fb8",
+    "purple": "#b978a0",
+    "cyan": "#4fa892",
+    "white": "#d8c69a"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

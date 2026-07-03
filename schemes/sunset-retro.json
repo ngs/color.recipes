@@ -10,15 +10,15 @@
   ],
   "roles": {
     "background": "#2b2118",
-    "foreground": "#ecf0f1",
+    "foreground": "#f0e4d0",
     "black": "#3e362e",
-    "red": "#ff7f6d",
-    "green": "#8fbd3f",
-    "yellow": "#cfa600",
-    "blue": "#989dff",
-    "purple": "#f17dc0",
-    "cyan": "#00caa9",
-    "white": "#d9dbdb"
+    "red": "#ff7a5c",
+    "green": "#b7a742",
+    "yellow": "#e0a52f",
+    "blue": "#9a95d0",
+    "purple": "#e07aa8",
+    "cyan": "#3fb59e",
+    "white": "#ddd0bc"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

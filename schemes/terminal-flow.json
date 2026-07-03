@@ -11,16 +11,16 @@
     "focus"
   ],
   "roles": {
-    "background": "#0d1117",
-    "foreground": "#e6f0ea",
-    "black": "#23272c",
-    "red": "#fd7b96",
-    "green": "#38c880",
-    "yellow": "#acb418",
-    "blue": "#989dff",
-    "purple": "#ca8cf5",
-    "cyan": "#00caa9",
-    "white": "#d0dad5"
+    "background": "#0a1010",
+    "foreground": "#cfeecf",
+    "black": "#1c2620",
+    "red": "#d98a72",
+    "green": "#46d67a",
+    "yellow": "#b8cc55",
+    "blue": "#5fb0c4",
+    "purple": "#a495cf",
+    "cyan": "#35c8b0",
+    "white": "#bfe0c4"
   },
   "source": "ai",
   "createdAt": "2026-07-03",

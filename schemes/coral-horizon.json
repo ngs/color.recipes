@@ -11,16 +11,16 @@
     "dreamy"
   ],
   "roles": {
-    "background": "#1d2444",
-    "foreground": "#ffc98c",
-    "black": "#34354b",
-    "red": "#ff7d7c",
-    "green": "#8fbd3f",
-    "yellow": "#e29b00",
-    "blue": "#89a2ff",
-    "purple": "#f07ec1",
-    "cyan": "#00c3e6",
-    "white": "#e8b985"
+    "background": "#171a30",
+    "foreground": "#ffd6b0",
+    "black": "#2c2c44",
+    "red": "#ff7a80",
+    "green": "#7fc082",
+    "yellow": "#f0b24c",
+    "blue": "#7f9ce4",
+    "purple": "#f07ac0",
+    "cyan": "#3fc2d6",
+    "white": "#eac9b6"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

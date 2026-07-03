@@ -10,16 +10,16 @@
     "vintage"
   ],
   "roles": {
-    "background": "#1f1418",
-    "foreground": "#d4a36a",
-    "black": "#312220",
-    "red": "#ee8d72",
-    "green": "#96b960",
-    "yellow": "#d6a046",
-    "blue": "#9ca1f8",
-    "purple": "#e38abb",
-    "cyan": "#36c4a9",
-    "white": "#c29562"
+    "background": "#201217",
+    "foreground": "#ecd2c4",
+    "black": "#362027",
+    "red": "#d24d5a",
+    "green": "#8ba34a",
+    "yellow": "#cf9740",
+    "blue": "#8a7fb8",
+    "purple": "#a85a8f",
+    "cyan": "#4fa891",
+    "white": "#d8c0b6"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

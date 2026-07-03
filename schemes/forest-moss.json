@@ -9,16 +9,16 @@
     "natural"
   ],
   "roles": {
-    "background": "#1b2415",
-    "foreground": "#e9edc9",
-    "black": "#303827",
-    "red": "#e8926b",
-    "green": "#92ba69",
-    "yellow": "#acb256",
-    "blue": "#65b3ef",
-    "purple": "#e08cba",
-    "cyan": "#44c3a9",
-    "white": "#d4d9b7"
+    "background": "#16200f",
+    "foreground": "#e6edcf",
+    "black": "#2b3420",
+    "red": "#d47a5a",
+    "green": "#86bd63",
+    "yellow": "#bcb84f",
+    "blue": "#7fb0c9",
+    "purple": "#b592c4",
+    "cyan": "#4fbf9d",
+    "white": "#cdd6b4"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

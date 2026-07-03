@@ -10,16 +10,16 @@
     "red"
   ],
   "roles": {
-    "background": "#241310",
-    "foreground": "#e7c98f",
-    "black": "#38251d",
-    "red": "#ff7e71",
-    "green": "#8fbd3f",
-    "yellow": "#dba000",
-    "blue": "#989dff",
-    "purple": "#f17dc0",
-    "cyan": "#00caa9",
-    "white": "#d4b782"
+    "background": "#22120f",
+    "foreground": "#ecc98c",
+    "black": "#372019",
+    "red": "#e75f4a",
+    "green": "#93ac47",
+    "yellow": "#d79a2f",
+    "blue": "#8494c4",
+    "purple": "#c77aa0",
+    "cyan": "#45a892",
+    "white": "#d6bb86"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

@@ -11,16 +11,16 @@
     "pastel"
   ],
   "roles": {
-    "background": "#2a3338",
-    "foreground": "#eef1ee",
-    "black": "#3e464a",
-    "red": "#ae9693",
-    "green": "#97a797",
-    "yellow": "#ada894",
-    "blue": "#a4aec1",
-    "purple": "#beadbd",
-    "cyan": "#a5c0bf",
-    "white": "#dadedc"
+    "background": "#eef1f0",
+    "foreground": "#495256",
+    "black": "#545c60",
+    "red": "#b07f78",
+    "green": "#6f9377",
+    "yellow": "#a08a52",
+    "blue": "#6787a0",
+    "purple": "#8f7f9c",
+    "cyan": "#5a9299",
+    "white": "#d3dad8"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

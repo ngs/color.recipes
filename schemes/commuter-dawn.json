@@ -11,16 +11,16 @@
     "fresh"
   ],
   "roles": {
-    "background": "#1f2733",
-    "foreground": "#f0ead9",
-    "black": "#343b44",
-    "red": "#be979c",
-    "green": "#8cb09e",
-    "yellow": "#a9ad8b",
-    "blue": "#98afca",
-    "purple": "#b9a8c7",
-    "cyan": "#91bbc5",
-    "white": "#dbd7c8"
+    "background": "#1a222e",
+    "foreground": "#eef0e8",
+    "black": "#2f3742",
+    "red": "#d78d84",
+    "green": "#85b78f",
+    "yellow": "#c4b578",
+    "blue": "#7fabd4",
+    "purple": "#ac9cc9",
+    "cyan": "#57b4bd",
+    "white": "#d0d4cc"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

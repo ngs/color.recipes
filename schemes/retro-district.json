@@ -10,16 +10,16 @@
     "bold"
   ],
   "roles": {
-    "background": "#2b2233",
-    "foreground": "#efe0bf",
-    "black": "#3f3541",
-    "red": "#ff7f6e",
-    "green": "#90bc41",
-    "yellow": "#d6a200",
-    "blue": "#989dff",
-    "purple": "#f07ec0",
-    "cyan": "#00caa9",
-    "white": "#dbcdb1"
+    "background": "#241a16",
+    "foreground": "#f0dcc2",
+    "black": "#3a2c24",
+    "red": "#e86a4e",
+    "green": "#b09a3e",
+    "yellow": "#dda52f",
+    "blue": "#8f8fc8",
+    "purple": "#cf78a2",
+    "cyan": "#46ac96",
+    "white": "#d9c6ac"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

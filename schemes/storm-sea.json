@@ -10,16 +10,16 @@
     "dramatic"
   ],
   "roles": {
-    "background": "#0c1416",
-    "foreground": "#c2d2cf",
-    "black": "#1e2729",
-    "red": "#ba9a8b",
-    "green": "#8dae9d",
-    "yellow": "#a9ac8d",
-    "blue": "#96b0c7",
-    "purple": "#b9a9c6",
-    "cyan": "#94bdc0",
-    "white": "#b0bfbd"
+    "background": "#0d181e",
+    "foreground": "#dbe6ea",
+    "black": "#212d33",
+    "red": "#cf7a6e",
+    "green": "#6fae86",
+    "yellow": "#b0ac6a",
+    "blue": "#6f9ec4",
+    "purple": "#9f8fbe",
+    "cyan": "#4fa8b0",
+    "white": "#c3d0d4"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

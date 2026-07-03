@@ -10,16 +10,16 @@
     "indigo"
   ],
   "roles": {
-    "background": "#0b1320",
-    "foreground": "#d7cdb8",
-    "black": "#1f262f",
-    "red": "#c39b89",
-    "green": "#9eae8a",
-    "yellow": "#b9a883",
-    "blue": "#92afcd",
-    "purple": "#b9a5c8",
-    "cyan": "#89bac5",
-    "white": "#c3baa9"
+    "background": "#0c1220",
+    "foreground": "#d8d2e2",
+    "black": "#20263a",
+    "red": "#c98a9a",
+    "green": "#86b394",
+    "yellow": "#bcb47e",
+    "blue": "#8290cc",
+    "purple": "#a890c8",
+    "cyan": "#62b2c0",
+    "white": "#c2bccc"
   },
   "source": "ai",
   "createdAt": "2026-06-18",

@@ -11,16 +11,16 @@
     "urban"
   ],
   "roles": {
-    "background": "#161a33",
-    "foreground": "#e3a07a",
-    "black": "#2b273a",
-    "red": "#e49470",
-    "green": "#98b86a",
-    "yellow": "#d2a156",
-    "blue": "#97a5f0",
-    "purple": "#da8fbf",
-    "cyan": "#44bdd4",
-    "white": "#cf9373"
+    "background": "#141830",
+    "foreground": "#dfe2f2",
+    "black": "#282c42",
+    "red": "#d98a86",
+    "green": "#82b58f",
+    "yellow": "#c0b072",
+    "blue": "#7f9ce6",
+    "purple": "#b092d0",
+    "cyan": "#55b0cc",
+    "white": "#c8cee2"
   },
   "source": "ai",
   "createdAt": "2026-06-18",
