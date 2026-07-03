@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Mist Over Water",
   "tags": [
     "river",
@@ -10,13 +10,19 @@
     "serene",
     "pastel"
   ],
-  "colors": [
-    "#2a3338",
-    "#586b72",
-    "#8fa3a6",
-    "#c4cfce",
-    "#eef1ee"
-  ],
+  "roles": {
+    "background": "#2a3338",
+    "foreground": "#eef1ee",
+    "black": "#3e464a",
+    "red": "#ae9693",
+    "green": "#97a797",
+    "yellow": "#ada894",
+    "blue": "#a4aec1",
+    "purple": "#beadbd",
+    "cyan": "#a5c0bf",
+    "white": "#dadedc"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

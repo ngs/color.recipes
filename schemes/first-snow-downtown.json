@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "First Snow Downtown",
   "tags": [
     "city",
@@ -10,14 +10,19 @@
     "cool",
     "cozy"
   ],
-  "colors": [
-    "#1b1f26",
-    "#353d4a",
-    "#64708a",
-    "#aab4c2",
-    "#e9eef3",
-    "#e6a85c"
-  ],
+  "roles": {
+    "background": "#1b1f26",
+    "foreground": "#e9eef3",
+    "black": "#30343b",
+    "red": "#f18d5f",
+    "green": "#94ba56",
+    "yellow": "#da9e35",
+    "blue": "#81a8ff",
+    "purple": "#c591eb",
+    "cyan": "#00c0de",
+    "white": "#d4d9df"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

@@ -1,7 +1,7 @@
 // Write proxy (SPEC §8): list fork owners, check a fork target, and the full
 // fork -> branch -> commit -> PR flow. Everything uses the contributor's token.
 import type { Env } from "./env.ts";
-import { validateScheme, validateRepoName, slugify } from "../src/validate.ts";
+import { validateScheme, validateRepoName, slugify, roleColors } from "../src/validate.ts";
 import { json, toBase64, sleep } from "./util.ts";
 import { gh, ghError } from "./github.ts";
 import { currentToken } from "./auth.ts";
@@ -110,12 +110,13 @@ export async function submit(request: Request, env: Env): Promise<Response> {
   const [upstreamOwner, upstreamRepo] = env.UPSTREAM_REPO.split("/");
   const slug = slugify(scheme.name);
   const path = `schemes/${slug}.json`;
-  const content = JSON.stringify(scheme, null, 2) + "\n";
 
-  // 1. Who am I.
+  // 1. Who am I. The contributor is recorded as the scheme's author.
   const meRes = await gh(token, "GET", "/user");
   if (!meRes.ok) return json({ error: "could not read GitHub user" }, 502);
   const me = (await meRes.json()) as { login: string };
+  const authored = { ...scheme, author: me.login };
+  const content = JSON.stringify(authored, null, 2) + "\n";
 
   // 2. Upstream default branch.
   const upstreamRes = await gh(token, "GET", `/repos/${upstreamOwner}/${upstreamRepo}`);
@@ -169,10 +170,11 @@ export async function submit(request: Request, env: Env): Promise<Response> {
     branch,
   });
   if (!putRes.ok) return json({ error: await ghError(putRes, "commit file") }, 502);
+  const putData = (await putRes.json()) as { content?: { sha?: string } };
 
-  // 7. Open the PR against upstream. The body shows a swatch per color (rendered
+  // 7. Open the PR against upstream. The body shows a swatch per role (rendered
   // via placehold.co, since GitHub markdown can't fill a color box otherwise).
-  const swatches = scheme.colors
+  const swatches = roleColors(scheme)
     .map((hex) => {
       const h = hex.replace(/^#/, "");
       return `- ![${hex}](https://placehold.co/15x15/${h}/${h}.png) \`${hex}\``;
@@ -182,11 +184,26 @@ export async function submit(request: Request, env: Env): Promise<Response> {
     title: `Add scheme: ${scheme.name}`,
     head: `${forkOwner}:${branch}`,
     base: baseBranch,
-    body: `Adds \`${path}\` via color.recipes.\n\n**Colors**\n\n${swatches}\n\n**Tags:** ${scheme.tags.join(", ")}`,
+    body: `Adds \`${path}\` via color.recipes.\n\n**Palette**\n\n${swatches}\n\n**Tags:** ${scheme.tags.join(", ")}`,
     maintainer_can_modify: true,
   });
   if (!prRes.ok) return json({ error: await ghError(prRes, "open PR") }, 502);
-  const pr = (await prRes.json()) as { html_url: string };
+  const pr = (await prRes.json()) as { html_url: string; number: number };
+
+  // 8. Record the PR number in the file (a second commit on the branch), so the
+  //    merged scheme carries `pr`. Best-effort: the PR is already open, so a
+  //    failure here still returns success.
+  const fileSha = putData.content?.sha;
+  if (fileSha) {
+    const withPr = JSON.stringify({ ...authored, pr: pr.number }, null, 2) + "\n";
+    await gh(token, "PUT", `/repos/${forkOwner}/${forkRepo}/contents/${path}`, {
+      message: `Record PR #${pr.number} for ${scheme.name}`,
+      content: toBase64(withPr),
+      sha: fileSha,
+      branch,
+    }).catch(() => undefined);
+  }
+
   return json({ url: pr.html_url });
 }
 

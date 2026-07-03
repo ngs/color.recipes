@@ -1,13 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { FORMATS } from "./export.ts";
 import type { IndexedScheme } from "./types.ts";
+import { TEST_ROLES } from "./testutil.ts";
 
 const scheme: IndexedScheme = {
   slug: "deep-tide",
-  version: 1,
+  version: 2,
   name: "Deep Tide",
   tags: ["ocean"],
-  colors: ["#04263b", "#eef9fc"],
+  roles: TEST_ROLES,
   source: "ai",
   createdAt: "2026-01-01",
 };
@@ -19,23 +20,34 @@ const byId = (id: string) => {
 };
 
 describe("export FORMATS", () => {
-  it("offers at least the documented set", () => {
-    expect(FORMATS.length).toBeGreaterThanOrEqual(8);
+  it("offers swatch, code, and editor-theme formats", () => {
+    expect(FORMATS.length).toBeGreaterThanOrEqual(20);
+    for (const id of ["svg", "aco", "json", "css", "macterm", "vscode", "vim", "nova"]) {
+      expect(FORMATS.some((f) => f.id === id)).toBe(true);
+    }
   });
 
   it("json export names by slug", () => {
     expect(byId("json").generate(scheme).filename).toBe("deep-tide.json");
   });
 
-  it("css export embeds the hex values", async () => {
+  it("css export embeds the role hex values by name", async () => {
     const { filename, blob } = byId("css").generate(scheme);
     expect(filename).toBe("deep-tide.css");
-    expect(await blob.text()).toContain("#04263b");
+    const text = await blob.text();
+    expect(text).toContain("--deep-tide-background: #04263b;");
+    expect(text).toContain("--deep-tide-red: #e06c75;");
   });
 
-  it("xcassets export is a zip and flagged binary (excluded from copy)", () => {
+  it("vscode theme maps the ANSI roles into terminal colors", async () => {
+    const text = await byId("vscode").generate(scheme).blob.text();
+    expect(text).toContain('"terminal.ansiRed": "#e06c75"');
+    expect(text).toContain('"editor.background": "#04263b"');
+  });
+
+  it("aco / xcassets are binary and excluded from the copy list", () => {
+    expect(byId("aco").binary).toBe(true);
     expect(byId("xcassets").generate(scheme).filename).toMatch(/\.zip$/);
-    expect(byId("xcassets").binary).toBe(true);
-    expect(FORMATS.filter((f) => !f.binary).some((f) => f.id === "xcassets")).toBe(false);
+    expect(FORMATS.filter((f) => !f.binary).some((f) => f.id === "aco")).toBe(false);
   });
 });

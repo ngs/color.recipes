@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Lagoon",
   "tags": [
     "tropical",
@@ -9,13 +9,19 @@
     "fresh",
     "bold"
   ],
-  "colors": [
-    "#053a3a",
-    "#0f8a7a",
-    "#3fd0a8",
-    "#ffd166",
-    "#ff6f61"
-  ],
+  "roles": {
+    "background": "#053a3a",
+    "foreground": "#ffd166",
+    "black": "#1e493e",
+    "red": "#ff7e70",
+    "green": "#00c98d",
+    "yellow": "#d7a100",
+    "blue": "#3ab3ff",
+    "purple": "#f17dc0",
+    "cyan": "#00c8ca",
+    "white": "#e6c262"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

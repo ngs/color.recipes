@@ -5,10 +5,10 @@
   "description": "A single curated color scheme stored as schemes/<slug>.json (SPEC §6).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "name", "tags", "colors", "source", "createdAt"],
+  "required": ["version", "name", "tags", "roles", "source", "createdAt"],
   "properties": {
     "version": {
-      "const": 1
+      "const": 2
     },
     "name": {
       "type": "string",
@@ -25,13 +25,32 @@
         "maxLength": 32
       }
     },
-    "colors": {
-      "type": "array",
-      "minItems": 2,
-      "maxItems": 12,
-      "items": {
-        "type": "string",
-        "pattern": "^#[0-9a-fA-F]{6}$"
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "background",
+        "foreground",
+        "black",
+        "red",
+        "green",
+        "yellow",
+        "blue",
+        "purple",
+        "cyan",
+        "white"
+      ],
+      "properties": {
+        "background": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "foreground": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "black": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "red": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "green": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "yellow": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "blue": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "purple": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "cyan": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "white": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
       }
     },
     "source": {
@@ -40,6 +59,14 @@
     "createdAt": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+    },
+    "pr": {
+      "type": "integer",
+      "minimum": 1
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Maple Stream",
   "tags": [
     "river",
@@ -9,13 +9,19 @@
     "earthy",
     "cozy"
   ],
-  "colors": [
-    "#21160f",
-    "#5e3320",
-    "#9a5a2e",
-    "#c98a3e",
-    "#e3cda0"
-  ],
+  "roles": {
+    "background": "#21160f",
+    "foreground": "#e3cda0",
+    "black": "#34281e",
+    "red": "#f28c5f",
+    "green": "#93ba55",
+    "yellow": "#d2a32f",
+    "blue": "#9aa0ff",
+    "purple": "#e885bd",
+    "cyan": "#00c6a9",
+    "white": "#d0bb92"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

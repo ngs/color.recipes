@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Alpine Snow",
   "tags": [
     "snow",
@@ -10,13 +10,19 @@
     "minimal",
     "serene"
   ],
-  "colors": [
-    "#2b3a4a",
-    "#5a7184",
-    "#94a9b8",
-    "#cdd9e1",
-    "#f6f9fb"
-  ],
+  "roles": {
+    "background": "#2b3a4a",
+    "foreground": "#f6f9fb",
+    "black": "#3f4d5c",
+    "red": "#bd979c",
+    "green": "#8caf9d",
+    "yellow": "#a9ad8b",
+    "blue": "#97afc9",
+    "purple": "#b9a8c6",
+    "cyan": "#92bcc5",
+    "white": "#e2e6e9"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

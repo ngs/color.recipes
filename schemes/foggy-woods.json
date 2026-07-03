@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Foggy Woods",
   "tags": [
     "forest",
@@ -10,13 +10,19 @@
     "moody",
     "minimal"
   ],
-  "colors": [
-    "#20272a",
-    "#3e4c4a",
-    "#66746e",
-    "#97a39a",
-    "#d6dcd2"
-  ],
+  "roles": {
+    "background": "#20272a",
+    "foreground": "#d6dcd2",
+    "black": "#32393b",
+    "red": "#a79593",
+    "green": "#98a498",
+    "yellow": "#aba898",
+    "blue": "#a7afbd",
+    "purple": "#bdb0bc",
+    "cyan": "#adc1c0",
+    "white": "#c4cac1"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

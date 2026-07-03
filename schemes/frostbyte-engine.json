@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Frostbyte Engine",
   "tags": [
     "winter",
@@ -10,13 +10,20 @@
     "industrial",
     "cold"
   ],
-  "colors": [
-    "#11161d",
-    "#2c3a45",
-    "#6b7e8c",
-    "#5fc7d9",
-    "#e6eef2"
-  ],
+  "roles": {
+    "background": "#11161d",
+    "foreground": "#e6eef2",
+    "black": "#262c32",
+    "red": "#e88c9c",
+    "green": "#5ec196",
+    "yellow": "#abb259",
+    "blue": "#67b2ed",
+    "purple": "#c196e1",
+    "cyan": "#39bed3",
+    "white": "#d1d8dd"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs",
+  "pr": 1
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Summit Dawn",
   "tags": [
     "mountain",
@@ -10,13 +10,19 @@
     "serene",
     "pastel"
   ],
-  "colors": [
-    "#2a2740",
-    "#54506f",
-    "#8a6f8a",
-    "#c98f8a",
-    "#f3d6b0"
-  ],
+  "roles": {
+    "background": "#2a2740",
+    "foreground": "#f3d6b0",
+    "black": "#3e394b",
+    "red": "#da9791",
+    "green": "#9db57c",
+    "yellow": "#c8a46f",
+    "blue": "#a0a6de",
+    "purple": "#c699c7",
+    "cyan": "#69b9ca",
+    "white": "#dfc5a5"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

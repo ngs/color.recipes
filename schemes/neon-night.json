@@ -1,8 +1,26 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Neon Night",
-  "tags": ["dark", "neon", "vibrant", "cyberpunk", "bold"],
-  "colors": ["#0d0221", "#240046", "#7b2cbf", "#e0aaff", "#f72585"],
+  "tags": [
+    "dark",
+    "neon",
+    "vibrant",
+    "cyberpunk",
+    "bold"
+  ],
+  "roles": {
+    "background": "#0d0221",
+    "foreground": "#e0aaff",
+    "black": "#221337",
+    "red": "#fd7b96",
+    "green": "#8fbd3f",
+    "yellow": "#e29b00",
+    "blue": "#989dff",
+    "purple": "#cd8af2",
+    "cyan": "#00c3e6",
+    "white": "#cb99e9"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

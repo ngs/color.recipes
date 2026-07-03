@@ -3,13 +3,14 @@ import { render, fireEvent } from "@testing-library/preact";
 import { Search } from "./Search.tsx";
 import { index, activeTags } from "./state.ts";
 import type { SchemeIndex } from "./types.ts";
+import { schemeFrom } from "./testutil.ts";
 
 const idx: SchemeIndex = {
   version: 1,
   schemes: [
-    { slug: "a", version: 1, name: "Alpha", tags: ["winter", "snow", "cold"], colors: ["#0b1020", "#eef9fc"], source: "ai", createdAt: "2026-01-01" },
-    { slug: "b", version: 1, name: "Beta", tags: ["winter", "calm"], colors: ["#102015", "#eef6ea"], source: "ai", createdAt: "2026-01-02" },
-    { slug: "c", version: 1, name: "Gamma", tags: ["summer"], colors: ["#2b1a10", "#fff0e0"], source: "ai", createdAt: "2026-01-03" },
+    schemeFrom("a", "Alpha", ["winter", "snow", "cold"]),
+    schemeFrom("b", "Beta", ["winter", "calm"]),
+    schemeFrom("c", "Gamma", ["summer"]),
   ],
   tags: { winter: 2, snow: 1, cold: 1, calm: 1, summer: 1 },
 };

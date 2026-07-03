@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Frostbite Lane",
   "tags": [
     "city",
@@ -9,13 +9,19 @@
     "cool",
     "moody"
   ],
-  "colors": [
-    "#121620",
-    "#28324a",
-    "#45597a",
-    "#7e93b0",
-    "#d6e0ee"
-  ],
+  "roles": {
+    "background": "#121620",
+    "foreground": "#d6e0ee",
+    "black": "#262a35",
+    "red": "#d199a1",
+    "green": "#83b99e",
+    "yellow": "#aab07e",
+    "blue": "#92acd7",
+    "purple": "#b8a0cc",
+    "cyan": "#77b7c5",
+    "white": "#c2ccd9"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Northern Lights",
   "tags": [
     "aurora",
@@ -10,13 +10,19 @@
     "dreamy",
     "green"
   ],
-  "colors": [
-    "#07101a",
-    "#103a3a",
-    "#1f8a6e",
-    "#4fd1b0",
-    "#b58fd6"
-  ],
+  "roles": {
+    "background": "#07101a",
+    "foreground": "#4fd1b0",
+    "black": "#0e2329",
+    "red": "#f58298",
+    "green": "#3ac691",
+    "yellow": "#acb43a",
+    "blue": "#9a9fff",
+    "purple": "#c690ee",
+    "cyan": "#00c6c7",
+    "white": "#48bea1"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

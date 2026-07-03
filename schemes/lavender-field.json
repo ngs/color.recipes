@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Lavender Field",
   "tags": [
     "lavender",
@@ -10,13 +10,19 @@
     "purple",
     "calm"
   ],
-  "colors": [
-    "#2b2540",
-    "#5a4a6e",
-    "#8f7aa8",
-    "#c3aed0",
-    "#ece3f0"
-  ],
+  "roles": {
+    "background": "#2b2540",
+    "foreground": "#ece3f0",
+    "black": "#3e3852",
+    "red": "#d995a0",
+    "green": "#79bc9c",
+    "yellow": "#c8a46e",
+    "blue": "#a0a5df",
+    "purple": "#bd9cd1",
+    "cyan": "#68b9ca",
+    "white": "#d9d0de"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Neon Alley",
   "tags": [
     "city",
@@ -10,13 +10,19 @@
     "bold",
     "purple"
   ],
-  "colors": [
-    "#0a0a14",
-    "#1a1030",
-    "#4a1f6e",
-    "#b13ad1",
-    "#ff5fa2"
-  ],
+  "roles": {
+    "background": "#0a0a14",
+    "foreground": "#ff5fa2",
+    "black": "#231322",
+    "red": "#fd7b96",
+    "green": "#8fbd3f",
+    "yellow": "#e29b00",
+    "blue": "#989dff",
+    "purple": "#d488eb",
+    "cyan": "#00c3e6",
+    "white": "#e75794"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

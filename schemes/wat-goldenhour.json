@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Wat Goldenhour",
   "tags": [
     "thailand",
@@ -10,13 +10,20 @@
     "ornate",
     "warm"
   ],
-  "colors": [
-    "#2a1b2e",
-    "#7a2e5a",
-    "#e8632e",
-    "#f4b942",
-    "#fbefd9"
-  ],
+  "roles": {
+    "background": "#2a1b2e",
+    "foreground": "#fbefd9",
+    "black": "#3f303f",
+    "red": "#fd8357",
+    "green": "#8fbd3f",
+    "yellow": "#dd9e00",
+    "blue": "#989dff",
+    "purple": "#d587ea",
+    "cyan": "#00caa9",
+    "white": "#e6dac8"
+  },
   "source": "ai",
-  "createdAt": "2026-07-03"
+  "createdAt": "2026-07-03",
+  "author": "ngs",
+  "pr": 11
 }

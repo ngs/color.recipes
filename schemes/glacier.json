@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Glacier",
   "tags": [
     "snow",
@@ -10,13 +10,19 @@
     "minimal",
     "icy"
   ],
-  "colors": [
-    "#28323e",
-    "#51697a",
-    "#8aa6b4",
-    "#c4d6de",
-    "#f3f8fb"
-  ],
+  "roles": {
+    "background": "#28323e",
+    "foreground": "#f3f8fb",
+    "black": "#3c4651",
+    "red": "#bc979c",
+    "green": "#8caf9d",
+    "yellow": "#a9ad8c",
+    "blue": "#95b0c8",
+    "purple": "#b9a9c6",
+    "cyan": "#93bcc5",
+    "white": "#dfe4e8"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

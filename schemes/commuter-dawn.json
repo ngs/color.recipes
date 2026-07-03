@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Commuter Dawn",
   "tags": [
     "city",
@@ -10,13 +10,19 @@
     "cool",
     "fresh"
   ],
-  "colors": [
-    "#1f2733",
-    "#44566b",
-    "#7e96a8",
-    "#bfd0d8",
-    "#f0ead9"
-  ],
+  "roles": {
+    "background": "#1f2733",
+    "foreground": "#f0ead9",
+    "black": "#343b44",
+    "red": "#be979c",
+    "green": "#8cb09e",
+    "yellow": "#a9ad8b",
+    "blue": "#98afca",
+    "purple": "#b9a8c7",
+    "cyan": "#91bbc5",
+    "white": "#dbd7c8"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

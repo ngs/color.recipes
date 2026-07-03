@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Nordic Frost",
   "tags": [
     "nordic",
@@ -10,13 +10,19 @@
     "muted",
     "calm"
   ],
-  "colors": [
-    "#1f2a33",
-    "#3f5663",
-    "#6f8794",
-    "#a8bcc4",
-    "#eef4f6"
-  ],
+  "roles": {
+    "background": "#1f2a33",
+    "foreground": "#eef4f6",
+    "black": "#343e47",
+    "red": "#b8969b",
+    "green": "#8ead9d",
+    "yellow": "#a8ac8f",
+    "blue": "#98b0c5",
+    "purple": "#b9aac5",
+    "cyan": "#99bdc5",
+    "white": "#d9e0e3"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

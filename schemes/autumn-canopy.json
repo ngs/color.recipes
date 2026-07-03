@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Autumn Canopy",
   "tags": [
     "forest",
@@ -9,13 +9,19 @@
     "earthy",
     "cozy"
   ],
-  "colors": [
-    "#1c1610",
-    "#4a2e18",
-    "#8a5a24",
-    "#b88a3e",
-    "#d8c48a"
-  ],
+  "roles": {
+    "background": "#1c1610",
+    "foreground": "#d8c48a",
+    "black": "#2f271c",
+    "red": "#eb9066",
+    "green": "#96b95f",
+    "yellow": "#c8a742",
+    "blue": "#9ca1f8",
+    "purple": "#e389bb",
+    "cyan": "#35c4a9",
+    "white": "#c5b37e"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

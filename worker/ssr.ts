@@ -18,7 +18,8 @@ export async function ssr(request: Request, env: Env, url: URL): Promise<Respons
     const htmlRes = await env.ASSETS.fetch(`${url.origin}/index.html`);
     let html = await htmlRes.text();
 
-    const slug = decodeURIComponent(url.pathname.replace(/^\/+/, ""));
+    // Strip a trailing /code (the code-editor view) so the slug still resolves.
+    const slug = decodeURIComponent(url.pathname.replace(/^\/+/, "")).replace(/\/code$/, "");
     let scheme: IndexedScheme | undefined;
     if (slug) {
       const idxRes = await env.ASSETS.fetch(`${url.origin}/index.json`);

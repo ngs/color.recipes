@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Retro District",
   "tags": [
     "city",
@@ -9,13 +9,19 @@
     "warm",
     "bold"
   ],
-  "colors": [
-    "#2b2233",
-    "#6e3b54",
-    "#c75d4f",
-    "#e8a14b",
-    "#efe0bf"
-  ],
+  "roles": {
+    "background": "#2b2233",
+    "foreground": "#efe0bf",
+    "black": "#3f3541",
+    "red": "#ff7f6e",
+    "green": "#90bc41",
+    "yellow": "#d6a200",
+    "blue": "#989dff",
+    "purple": "#f07ec0",
+    "cyan": "#00caa9",
+    "white": "#dbcdb1"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

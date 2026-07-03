@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Snowy Pines",
   "tags": [
     "snow",
@@ -9,13 +9,19 @@
     "cool",
     "calm"
   ],
-  "colors": [
-    "#16241f",
-    "#2f4a3e",
-    "#5e7d6c",
-    "#9db8a6",
-    "#e9f1ec"
-  ],
+  "roles": {
+    "background": "#16241f",
+    "foreground": "#e9f1ec",
+    "black": "#2b3934",
+    "red": "#c09b8a",
+    "green": "#8db19a",
+    "yellow": "#a9ad89",
+    "blue": "#91b0cb",
+    "purple": "#b9a6c8",
+    "cyan": "#90bdb1",
+    "white": "#d4ddd8"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

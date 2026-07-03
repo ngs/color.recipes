@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Ink Wash",
   "tags": [
     "monochrome",
@@ -9,13 +9,19 @@
     "calm",
     "grey"
   ],
-  "colors": [
-    "#121417",
-    "#34383d",
-    "#5e636a",
-    "#969ba2",
-    "#e7e9ec"
-  ],
+  "roles": {
+    "background": "#121417",
+    "foreground": "#e7e9ec",
+    "black": "#27292c",
+    "red": "#a09492",
+    "green": "#9aa29a",
+    "yellow": "#aaa79d",
+    "blue": "#aaafb8",
+    "purple": "#bcb4bb",
+    "cyan": "#b5c2c2",
+    "white": "#d2d4d7"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

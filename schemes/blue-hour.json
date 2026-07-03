@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Blue Hour",
   "tags": [
     "twilight",
@@ -10,13 +10,19 @@
     "gradient",
     "urban"
   ],
-  "colors": [
-    "#161a33",
-    "#2e2f55",
-    "#5a4a7a",
-    "#9a6f8a",
-    "#e3a07a"
-  ],
+  "roles": {
+    "background": "#161a33",
+    "foreground": "#e3a07a",
+    "black": "#2b273a",
+    "red": "#e49470",
+    "green": "#98b86a",
+    "yellow": "#d2a156",
+    "blue": "#97a5f0",
+    "purple": "#da8fbf",
+    "cyan": "#44bdd4",
+    "white": "#cf9373"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

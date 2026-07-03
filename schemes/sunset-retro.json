@@ -1,8 +1,26 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Sunset Retro",
-  "tags": ["warm", "retro", "sunset", "vintage", "cozy"],
-  "colors": ["#2b2118", "#c0392b", "#e67e22", "#f1c40f", "#ecf0f1"],
+  "tags": [
+    "warm",
+    "retro",
+    "sunset",
+    "vintage",
+    "cozy"
+  ],
+  "roles": {
+    "background": "#2b2118",
+    "foreground": "#ecf0f1",
+    "black": "#3e362e",
+    "red": "#ff7f6d",
+    "green": "#8fbd3f",
+    "yellow": "#cfa600",
+    "blue": "#989dff",
+    "purple": "#f17dc0",
+    "cyan": "#00caa9",
+    "white": "#d9dbdb"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

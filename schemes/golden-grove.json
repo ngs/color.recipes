@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Golden Grove",
   "tags": [
     "forest",
@@ -9,13 +9,19 @@
     "golden",
     "cozy"
   ],
-  "colors": [
-    "#1a1408",
-    "#3e2f12",
-    "#7a5e1f",
-    "#b89a3a",
-    "#e6d28a"
-  ],
+  "roles": {
+    "background": "#1a1408",
+    "foreground": "#e6d28a",
+    "black": "#2e2715",
+    "red": "#f18d5e",
+    "green": "#94ba56",
+    "yellow": "#c7a931",
+    "blue": "#55b3fa",
+    "purple": "#e786bd",
+    "cyan": "#0ac6a9",
+    "white": "#d2bf7d"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Natsu",
   "tags": [
     "japanese",
@@ -9,13 +9,19 @@
     "cool",
     "green"
   ],
-  "colors": [
-    "#14323a",
-    "#1f6f6b",
-    "#4fae8e",
-    "#a8d8b0",
-    "#f0efe2"
-  ],
+  "roles": {
+    "background": "#14323a",
+    "foreground": "#f0efe2",
+    "black": "#2a454b",
+    "red": "#e8926a",
+    "green": "#72c082",
+    "yellow": "#abb355",
+    "blue": "#64b3f0",
+    "purple": "#c295e3",
+    "cyan": "#2fc2bb",
+    "white": "#dadcd1"
+  },
   "source": "ai",
-  "createdAt": "2026-06-18"
+  "createdAt": "2026-06-18",
+  "author": "ngs"
 }

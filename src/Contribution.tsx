@@ -5,37 +5,37 @@
 import { Fragment } from "preact";
 import type { ComponentChildren } from "preact";
 import { useState, useEffect, useMemo, useRef, useCallback } from "preact/hooks";
-import { validateAiInput, validateScheme, validateRepoName, slugify, type Scheme } from "./validate.ts";
-import { FORMATTERS, readableText } from "./color.ts";
+import { validateRepoName, roleColors, slugify, type Scheme } from "./validate.ts";
+import { completeScheme } from "./roles.ts";
+import { readableText } from "./color.ts";
 import { activeTags, navMode, setUrl } from "./state.ts";
 import { Icon, ICONS } from "./icons.tsx";
 
-const DEFAULT_COUNT = 5;
 const DEFAULT_FORK = "color.recipes"; // upstream repo name; the default fork name
 
-// Frozen template (SPEC §7). {{tags}} / {{count}} / {{slots}} are filled at runtime.
-const PROMPT_TEMPLATE = `You are a color palette curator. Create ONE color scheme that fits these tags.
+// Frozen template (SPEC §7). {{tags}} is filled at runtime. The AI returns
+// name/tags/roles; the app fills version/source/createdAt/author.
+const PROMPT_TEMPLATE = `You are a color palette curator. Create ONE editor / terminal color scheme that fits these tags.
 
 Tags: {{tags}}
 
-Requirements:
-- {{count}} harmonious colors forming a usable palette: include at least one light
-  and one dark color (so it works for background/foreground), plus 1-2 accents.
-- Keep the colors perceptually balanced: vary lightness deliberately, avoid muddy
-  or clashing combinations.
-- Each color as #RRGGBB hex.
-- "name": a short, evocative English name for the palette.
+Return a single JSON object with:
+- "name": a short, evocative English name for the scheme.
 - "tags": lowercase English tags (include the given tags, add 2-5 more for
   mood / hue / use-case), 5-8 total.
-- Output ONLY the JSON below. No prose, no markdown code fences, no comments.
+- "roles": an object of #RRGGBB hex colors with EXACTLY these keys:
+    "background", "foreground",
+    "black", "red", "green", "yellow", "blue", "purple", "cyan", "white"
+  It must work as an editor theme: "background" and "foreground" contrast
+  strongly; the eight ANSI colors (black…white) are legible on the background
+  and clearly distinct in hue (red reddish, green greenish, and so on).
 
-{"name":"...","tags":["..."],"colors":[{{slots}}]}`;
+Output ONLY the JSON below. No prose, no markdown code fences, no comments.
 
-function buildPrompt(tags: string[], count = DEFAULT_COUNT): string {
-  const slots = Array.from({ length: count }, () => '"#......"').join(",");
-  return PROMPT_TEMPLATE.replace("{{tags}}", tags.join(", ") || "(none)")
-    .replace("{{count}}", String(count))
-    .replace("{{slots}}", slots);
+{"name":"...","tags":["..."],"roles":{"background":"#......","foreground":"#......","black":"#......","red":"#......","green":"#......","yellow":"#......","blue":"#......","purple":"#......","cyan":"#......","white":"#......"}}`;
+
+function buildPrompt(tags: string[]): string {
+  return PROMPT_TEMPLATE.replace("{{tags}}", tags.join(", ") || "(none)");
 }
 
 /** Strip markdown code fences and surrounding prose, then JSON.parse (SPEC §7). */
@@ -54,7 +54,8 @@ function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-/** Normalize pasted text into a complete, validated scheme. */
+/** Normalize pasted text into a complete, validated scheme. Accepts the new
+ *  `roles` shape (partial roles are completed) or a legacy `colors` array. */
 function normalize(raw: string): { scheme: Scheme; errors?: undefined } | { scheme?: undefined; errors: string[] } {
   let parsed: unknown;
   try {
@@ -62,20 +63,9 @@ function normalize(raw: string): { scheme: Scheme; errors?: undefined } | { sche
   } catch (e) {
     return { errors: [`Could not parse JSON: ${(e as Error).message}`] };
   }
-  const input = validateAiInput(parsed);
-  if (!input.ok) return { errors: input.errors };
-
-  const scheme: Scheme = {
-    version: 1,
-    name: input.value.name,
-    tags: input.value.tags,
-    colors: input.value.colors,
-    source: "ai",
-    createdAt: today(),
-  };
-  const full = validateScheme(scheme);
-  if (!full.ok) return { errors: full.errors };
-  return { scheme: full.value };
+  const result = completeScheme(parsed, today());
+  if (!result.ok) return { errors: result.errors };
+  return { scheme: result.value };
 }
 
 // ---------- fork API ----------
@@ -246,12 +236,9 @@ export function Contribution({ tags }: { tags: string[] }) {
           <br />
           <small>schemes/{slugify(s.name)}.json</small>
           <br />
-          {s.colors.map((hex, i) => (
-            <Fragment key={i}>
-              {FORMATTERS.hex(hex)} · {FORMATTERS.oklch(hex)}
-              <br />
-            </Fragment>
-          ))}
+          <small>
+            bg {s.roles.background} · fg {s.roles.foreground}
+          </small>
         </Fragment>
       ),
     });
@@ -368,7 +355,7 @@ export function Contribution({ tags }: { tags: string[] }) {
         </div>
         {current && (
           <div class="preview-swatches">
-            {current.colors.map((hex, i) => (
+            {roleColors(current).map((hex, i) => (
               <div key={i} title={hex} style={`background:${hex};color:${readableText(hex)}`} />
             ))}
           </div>
