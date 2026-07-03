@@ -45,6 +45,19 @@ describe("export FORMATS", () => {
     expect(text).toContain('"editor.background": "#04263b"');
   });
 
+  it("neutralizes untrusted scheme names in generated files", async () => {
+    // Names are only length-validated, so exports must not let one break markup
+    // or a comment (SVG <title>, XML comment "--", CSS "*/").
+    const evil: IndexedScheme = { ...scheme, name: "Foo--Bar </title>*/" };
+    const svg = await byId("svg").generate(evil).blob.text();
+    expect(svg).toContain("&lt;/title&gt;");
+    const androidXml = await byId("android").generate(evil).blob.text();
+    expect(androidXml).toContain("Foo-Bar"); // "--" collapsed -> valid XML comment
+    expect(androidXml).not.toContain("Foo--Bar");
+    const css = await byId("css").generate(evil).blob.text();
+    expect(css).toContain("* /"); // the name's "*/" is neutralized, not closing the comment early
+  });
+
   it("aco / xcassets are binary and excluded from the copy list", () => {
     expect(byId("aco").binary).toBe(true);
     expect(byId("xcassets").binary).toBe(true);

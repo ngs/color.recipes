@@ -28,6 +28,14 @@ const snake = (slug: string): string => slug.replace(/-/g, "_");
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 const f3 = (n: number): string => (n / 255).toFixed(3);
 
+// Scheme names are only length-validated (SPEC §6), so treat them as untrusted
+// when embedding in generated files. escXml neutralizes markup for XML/SVG text;
+// commentText strips newlines and comment terminators ("*/", "--") so a name
+// can't break out of (or inject past) a CSS/XML/line comment.
+const escXml = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const commentText = (s: string): string =>
+  s.replace(/[\r\n]+/g, " ").replace(/--+/g, "-").replace(/\*\//g, "* /").trim();
+
 const ROLE_LABELS: Record<RoleKey, string> = {
   background: "Background",
   foreground: "Foreground",
@@ -152,7 +160,7 @@ export const SWATCH_FORMATS: ExportFormat[] = [
             `  <text x="${i * w + w / 2}" y="160" font-family="monospace" font-size="11" text-anchor="middle" fill="#999">${hex}</text>`,
         )
         .join("\n");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${total}" height="172" viewBox="0 0 ${total} 172">\n  <title>${s.name} — color.recipes</title>\n${rects}\n</svg>\n`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${total}" height="172" viewBox="0 0 ${total} 172">\n  <title>${escXml(s.name)} — color.recipes</title>\n${rects}\n</svg>\n`;
       return { filename: `${s.slug}.svg`, blob: textBlob(svg, "image/svg+xml") };
     },
   },
@@ -184,7 +192,7 @@ export const CODE_FORMATS: ExportFormat[] = [
       const lines = ROLE_ORDER.map((role) => `  --${s.slug}-${role}: ${s.roles[role]};`).join("\n");
       return {
         filename: `${s.slug}.css`,
-        blob: textBlob(`:root {\n  /* ${s.name} — color.recipes */\n${lines}\n}\n`, "text/css"),
+        blob: textBlob(`:root {\n  /* ${commentText(s.name)} — color.recipes */\n${lines}\n}\n`, "text/css"),
       };
     },
   },
@@ -193,7 +201,7 @@ export const CODE_FORMATS: ExportFormat[] = [
     label: "SCSS variables",
     generate: (s) => {
       const lines = ROLE_ORDER.map((role) => `$${s.slug}-${role}: ${s.roles[role]};`).join("\n");
-      return { filename: `${s.slug}.scss`, blob: textBlob(`// ${s.name} — color.recipes\n${lines}\n`, "text/x-scss") };
+      return { filename: `${s.slug}.scss`, blob: textBlob(`// ${commentText(s.name)} — color.recipes\n${lines}\n`, "text/x-scss") };
     },
   },
   {
@@ -203,7 +211,7 @@ export const CODE_FORMATS: ExportFormat[] = [
       const lines = ROLE_ORDER.map(
         (role) => `  <color name="${snake(s.slug)}_${role}">${s.roles[role].toUpperCase()}</color>`,
       ).join("\n");
-      const xml = `<?xml version="1.0" encoding="utf-8"?>\n<!-- ${s.name} — color.recipes -->\n<resources>\n${lines}\n</resources>\n`;
+      const xml = `<?xml version="1.0" encoding="utf-8"?>\n<!-- ${commentText(s.name)} — color.recipes -->\n<resources>\n${lines}\n</resources>\n`;
       return { filename: `${s.slug}-colors.xml`, blob: textBlob(xml, "application/xml") };
     },
   },
