@@ -21,8 +21,16 @@ export async function ssr(request: Request, env: Env, url: URL): Promise<Respons
     // Normalize path segments the same way the SPA's parseLocation() does: drop
     // empty segments (so extra/trailing slashes are ignored) and a trailing
     // "code" view segment, so "/slug", "/slug/", "/slug/code" and "/slug/code/"
-    // all resolve to the same scheme.
-    const segs = decodeURIComponent(url.pathname).split("/").filter(Boolean);
+    // all resolve to the same scheme. Guard the decode against malformed
+    // percent-encoding (which throws) so we still inject per-scheme meta instead
+    // of falling back to the raw shell — matching parseLocation().
+    let decodedPath: string;
+    try {
+      decodedPath = decodeURIComponent(url.pathname);
+    } catch {
+      decodedPath = url.pathname;
+    }
+    const segs = decodedPath.split("/").filter(Boolean);
     if (segs[segs.length - 1] === "code") segs.pop();
     const slug = segs.join("/");
     let scheme: IndexedScheme | undefined;
