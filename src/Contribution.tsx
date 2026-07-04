@@ -428,13 +428,18 @@ export function Contribution({ tags }: { tags: string[] }) {
         )}
         <label>JSON Data</label>
         <textarea
-          placeholder={'{"name":"…","tags":["…"],"colors":["#……","#……"]}'}
+          placeholder={'{"name":"…","tags":["…"],"roles":{"primary":"#……","surface":"#……"}}'}
           value={paste}
           disabled={generating}
           onInput={(e) => {
             const v = (e.target as HTMLTextAreaElement).value;
             setPaste(v);
-            if (current || v.trim()) renderPreview(v);
+            if (!v.trim()) {
+              setCurrent(undefined);
+              setNotice(null);
+            } else if (current || v.trim()) {
+              renderPreview(v);
+            }
           }}
         />
         <div class="row">
