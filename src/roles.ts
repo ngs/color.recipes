@@ -224,6 +224,7 @@ export function completeScheme(parsed: unknown, today: string): Result<Scheme> {
     name: typeof parsed.name === "string" ? parsed.name.trim() : parsed.name,
     tags: parsed.tags,
     roles,
+    ...(Array.isArray(parsed.display) ? { display: parsed.display } : {}),
     source: "ai" as const,
     createdAt: today,
   };

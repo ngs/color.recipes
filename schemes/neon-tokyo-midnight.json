@@ -23,6 +23,14 @@
     "cyan": "#2fc6e6",
     "white": "#d8d2e8"
   },
+  "display": [
+    "bg",
+    "red",
+    "purple",
+    "blue",
+    "cyan",
+    "fg"
+  ],
   "source": "ai",
   "createdAt": "2026-06-23",
   "author": "youmi-ngs",

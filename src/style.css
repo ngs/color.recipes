@@ -978,6 +978,12 @@ textarea {
     padding: 2px 6px;
   }
 
+  /* In code view on a narrow window the values table would crowd the code, so
+     hide it there (the palette bars view still shows it). */
+  .stage--code .spaces {
+    display: none;
+  }
+
   .caption {
     left: calc(12px + env(safe-area-inset-left));
     right: calc(12px + env(safe-area-inset-right));
