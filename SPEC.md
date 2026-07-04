@@ -44,7 +44,7 @@ Contribution flow (when there are zero matches):
 - **Data**: `schemes/*.json` (this repo). At build time, `scripts/build-index.ts` aggregates them into `public/index.json` (all schemes) plus a tag index, and also generates one **OG image** per scheme, `sitemap.xml`, and `llms.txt`. All served statically.
 - **Frontend (static, TS)**: gallery display, auto-rotation, animation, tag search, color-space conversion + multi-format export, prompt generation, JSON paste/preview. **Path-based routing** `/<slug>?t=tags` via the History API (manual change = pushState, auto-rotation = replaceState).
 - **Worker**: `/api/*` = OAuth (login/callback/me/logout) + write proxy (fork → commit → PR) + fork-owner listing; the token stays in the httpOnly cookie and never reaches the browser. The Worker also **SSRs per-scheme meta** (title/description/Open Graph/Twitter) for navigations and **forces HTTPS** (Workers Custom Domains bypass the zone's Always Use HTTPS). `assets.run_worker_first` covers navigations + `/api/*`; hashed bundles and OG images stay assets-first.
-- **AI**: none server-side. The user copies the prompt and runs it themselves.
+- **AI**: none server-side. Generation runs **client-side via Firebase AI Logic** (browser → Firebase → Gemini Developer API; §7) — the one exception to single-origin. The manual copy-the-prompt path remains as a fallback.
 
 ### Cost (effectively free indefinitely for this shape)
 - Static asset serving is unmetered/free (traffic growth is not billed).
@@ -131,6 +131,12 @@ color.recipes/
 ## 7. AI contribution prompt (template, frozen)
 
 Design rule: **the AI returns only `name`/`tags`/`roles` as JSON; the app fills in `version`/`source`/`createdAt`** (and the Worker stamps `author`/`pr` at submit). Fill `{{tags}}` with the searched tags. **Language: English.**
+
+**Generation path (client-side Firebase AI Logic).** When the zero-match flow has tags, the app calls **Firebase AI Logic** from the browser (`src/ai-logic.ts`): `getAI(app, { backend: new GoogleAIBackend() })` → `getGenerativeModel({ model: "gemini-2.5-flash", generationConfig: { responseMimeType: "application/json", responseSchema } })` → `generateContent(buildPrompt(tags))`. This is the one deliberate exception to the single-origin rule (§4): the call goes browser → Firebase → **Gemini Developer API**, not through the Worker. Notes:
+- **Cost.** Stays on the free **Spark** plan with no Cloud Billing account linked, so usage cannot be charged — the worst case under abuse is hitting free-tier rate limits (generation temporarily fails), never a bill. Do **not** upgrade to Blaze / link billing unless the pay-as-you-go risk is accepted.
+- **Abuse.** Protected by **Firebase App Check** (web = reCAPTCHA Enterprise). Config lives in `src/firebase-config.ts`; the Firebase Web API key is public by design (restrict it by HTTP referrer + rely on App Check, not secrecy). Set `RECAPTCHA_SITE_KEY` and enable App Check enforcement for AI Logic before relying on quota protection.
+- **Bundle.** The Firebase SDK (~20 kB gzip) is loaded via `import("./ai-logic.ts")` only when generation runs, so the gallery bundle stays light.
+- **Prompt.** The frozen template below lives once in `src/prompt.ts`, shared by this SDK call and the manual copy-prompt fallback UI. The manual path (copy prompt → paste JSON) remains as a fallback for when generation fails.
 
 ```
 You are a color palette curator. Create ONE editor / terminal color scheme that fits these tags.

@@ -13,11 +13,11 @@
 ## Frozen decisions (update SPEC.md too if you change them)
 
 - **No Go.** **TypeScript** frontend on **Preact + @preact/signals** (lightweight component layer, ~18 kB gzip — chosen over plain DOM for maintainability and over React for weight).
-- **Cloudflare single origin**: one Worker with static assets. `/api/*` = OAuth + write proxy; everything else is static.
+- **Cloudflare single origin**: one Worker with static assets. `/api/*` = OAuth + write proxy; everything else is static. **Exception**: AI generation runs client-side via **Firebase AI Logic** (browser → Firebase → Gemini Developer API), not through the Worker (SPEC.md §7).
 - **Auth = OAuth Web flow + Worker** (not Device Flow). Token in an **httpOnly cookie** (never reaches the browser). fork/commit/PR also go through the Worker (token = option (i)).
 - **Reads are statically baked at build time** (`schemes/*.json` → `dist/index.json`). No runtime GitHub read API.
 - **Colors stored as hex** under ten named **roles** (fg/bg + 8 ANSI); convert to other color spaces for output. Schema (v2): SPEC.md §6.
-- **AI prompt in English.** The AI returns only name/tags/roles; the app fills version/source/createdAt and the Worker stamps author/pr (SPEC.md §7).
+- **AI prompt in English.** The AI returns only name/tags/roles; the app fills version/source/createdAt and the Worker stamps author/pr (SPEC.md §7). Generation is **Firebase AI Logic on the client** (Gemini Developer API, free Spark plan — no billing account, so no charge risk; abuse is bounded by free-tier quota + Firebase App Check). The prompt lives once in `src/prompt.ts`, shared by the client SDK call (`src/ai-logic.ts`, dynamically imported to keep the gallery bundle light) and the manual copy-prompt UI.
 - Zero operating cost, lightweight, no ads.
 
 ## How to proceed (if not started)

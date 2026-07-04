@@ -10,7 +10,7 @@ describe("Contribution", () => {
   });
 
   it("previews valid pasted JSON and rejects invalid", async () => {
-    const { container, getByText } = render(<Contribution tags={["ocean"]} />);
+    const { container } = render(<Contribution tags={["ocean"]} />);
     const ta = container.querySelector("textarea") as HTMLTextAreaElement;
     const json = JSON.stringify({
       name: "Deep Tide",
@@ -28,8 +28,8 @@ describe("Contribution", () => {
         white: "#dcdfe4",
       },
     });
+    // Typing/pasting into the textarea previews live (no separate Preview button).
     await fireEvent.input(ta, { target: { value: json } });
-    await fireEvent.click(getByText("Preview"));
     // The ten role colors are previewed as swatches.
     expect(container.querySelectorAll(".preview-swatches > div").length).toBe(10);
     expect(container.querySelector(".notice")?.className).toContain("ok");
