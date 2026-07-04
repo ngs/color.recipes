@@ -42,9 +42,12 @@ function normalize(raw: string): { scheme: Scheme; errors?: undefined } | { sche
   const result = completeScheme(parsed, today());
   if (!result.ok) return { errors: result.errors };
   
-  const scheme = result.value;
+  const scheme = { ...result.value };
   if (Array.isArray(scheme.tags)) {
     scheme.tags = scheme.tags.filter(t => typeof t === "string" && t.toLowerCase() !== "ai-generated" && t.toLowerCase() !== "ai");
+    if (scheme.tags.length === 0) {
+      return { errors: ["Scheme must have at least one valid tag (excluding 'ai' / 'ai-generated')"] };
+    }
   }
   return { scheme };
 }
@@ -262,7 +265,7 @@ export function Contribution({ tags }: { tags: string[] }) {
     } finally {
       setGenerating(false);
     }
-  }, [tags]);
+  }, [tags, current]);
 
   // Generation is explicit (the "(Re)Generate" button below) — not automatic on
   // tag change. Only clear the preview when there are no tags left to act on.
