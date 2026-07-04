@@ -924,15 +924,12 @@ textarea {
   user-select: none;
   color: var(--muted);
   transition: background 0.2s ease, color 0.2s ease;
+  list-style: none;
 }
 
 .prompt-summary:hover {
   background: rgba(255, 255, 255, 0.015);
   color: var(--fg);
-}
-
-.prompt-summary {
-  list-style: none;
 }
 
 .prompt-summary::-webkit-details-marker {
