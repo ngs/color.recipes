@@ -81,7 +81,7 @@ export async function generateScheme(tags: string[]): Promise<AiScheme> {
   try {
     model = await modelPromise;
   } catch (e) {
-    modelPromise = null;
+    modelPromise = undefined;
     throw e;
   }
   const result = await model.generateContent(buildPrompt(tags));

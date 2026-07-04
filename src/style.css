@@ -985,6 +985,12 @@ textarea {
   filter: brightness(1.06);
 }
 
+.swatch-picker-container:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
 .swatch-role-label {
   font-size: 9px;
   text-transform: uppercase;
