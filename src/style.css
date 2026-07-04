@@ -931,8 +931,16 @@ textarea {
   color: var(--fg);
 }
 
+.prompt-summary {
+  list-style: none;
+}
+
 .prompt-summary::-webkit-details-marker {
   display: none;
+}
+
+.prompt-summary::marker {
+  content: "";
 }
 
 .accordion-chevron {
