@@ -36,7 +36,7 @@ export interface FaIcon {
 // path as a Font-Awesome-shaped def ([width, height, ligatures, unicode, path])
 // to avoid pulling in a whole brands package for one glyph. Same viewBox/path as
 // FA's `github` brand icon.
-const faGithub = {
+const faGithub: FaIcon = {
   prefix: "fab",
   iconName: "github",
   icon: [
