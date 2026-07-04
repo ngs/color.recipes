@@ -162,7 +162,7 @@ function checkRoles(roles: unknown, errors: string[]): void {
 function checkDisplay(display: unknown, errors: string[]): void {
   if (display === undefined) return;
   if (!Array.isArray(display) || display.length < 2 || display.length > ROLE_KEYS.length) {
-    errors.push(`"display" must be an array of 2-${ROLE_KEYS.length} role keys`);
+    errors.push(`"display" must be an array of 2-${ROLE_KEYS.length} role keys or aliases`);
     return;
   }
   const seen = new Set<RoleKey>();

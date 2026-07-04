@@ -88,7 +88,9 @@ describe("validate", () => {
     expect(validateScheme({ ...base, display: ["BG", "red"] }).ok).toBe(false);
     expect(validateScheme({ ...base, display: ["__proto__", "red"] }).ok).toBe(false);
     expect(validateScheme({ ...base, display: ["bg", "background"] }).ok).toBe(false);
-    expect(validateScheme({ ...base, display: ["bg"] }).ok).toBe(false);
+    const tooShort = validateScheme({ ...base, display: ["bg"] });
+    expect(tooShort.ok).toBe(false);
+    if (!tooShort.ok) expect(tooShort.errors).toContain('"display" must be an array of 2-10 role keys or aliases');
 
     const validateJson = new Ajv().compile(schemeSchema);
     expect(validateJson({ ...base, display: ["bg", "background"] })).toBe(false);
