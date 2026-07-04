@@ -468,11 +468,19 @@ export function Contribution({ tags }: { tags: string[] }) {
                 const hex = current.roles[role];
                 return (
                   <div
+                    role="button"
+                    tabIndex={0}
                     key={role}
                     class="swatch-picker-container"
                     title={`${role}: ${hex}`}
                     style={`background:${hex};color:${readableText(hex)}`}
                     onClick={() => handleSwatchClick(role)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleSwatchClick(role);
+                      }
+                    }}
                   >
                     <span class="swatch-role-label">{role}</span>
                     <input
