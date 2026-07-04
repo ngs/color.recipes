@@ -206,7 +206,7 @@ export function Contribution({ tags }: { tags: string[] }) {
   // AI Logic State
   const [generating, setGenerating] = useState(false);
   const ranAiRef = useRef("");
-  const swatchRefMap = useRef<Record<string, HTMLInputElement | null>>({});
+  const swatchRefMap = useRef<Partial<Record<RoleKey, HTMLInputElement | null>>>({});
 
   const renderPreview = (text: string): void => {
     const result = normalize(text);
