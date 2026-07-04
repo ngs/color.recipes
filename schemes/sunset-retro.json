@@ -20,6 +20,13 @@
     "cyan": "#3fb59e",
     "white": "#ddd0bc"
   },
+  "display": [
+    "bg",
+    "red",
+    "yellow",
+    "purple",
+    "fg"
+  ],
   "source": "ai",
   "createdAt": "2026-06-18",
   "author": "ngs"

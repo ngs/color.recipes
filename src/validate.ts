@@ -42,9 +42,39 @@ export const ROLE_ORDER: RoleKey[] = [
   "foreground",
 ];
 
-/** The scheme's roles in {@link ROLE_ORDER} (the displayed/exported palette). */
-export function roleColors(scheme: { roles: Roles }): string[] {
-  return ROLE_ORDER.map((k) => scheme.roles[k]);
+// Keys accepted in a scheme's optional `display` list (which roles, and in what
+// order, form the shown palette). Both the canonical role names and the short
+// bg/fg aliases are allowed; everything resolves to a RoleKey.
+export const DISPLAY_ALIASES: Record<string, RoleKey> = {
+  bg: "background",
+  background: "background",
+  fg: "foreground",
+  foreground: "foreground",
+  black: "black",
+  red: "red",
+  green: "green",
+  yellow: "yellow",
+  blue: "blue",
+  purple: "purple",
+  cyan: "cyan",
+  white: "white",
+};
+
+/** The roles shown as the palette: the scheme's `display` list, or all ten. */
+export function displayKeys(scheme: { display?: string[] }): RoleKey[] {
+  const d = scheme.display;
+  if (!d || d.length === 0) return ROLE_ORDER;
+  const keys: RoleKey[] = [];
+  for (const k of d) {
+    const role = DISPLAY_ALIASES[k.toLowerCase()];
+    if (role) keys.push(role);
+  }
+  return keys.length ? keys : ROLE_ORDER;
+}
+
+/** The shown palette as hex, honoring `display` (defaults to {@link ROLE_ORDER}). */
+export function roleColors(scheme: { roles: Roles; display?: string[] }): string[] {
+  return displayKeys(scheme).map((k) => scheme.roles[k]);
 }
 
 export interface Scheme {
@@ -54,6 +84,8 @@ export interface Scheme {
   roles: Roles;
   source: "ai" | "manual";
   createdAt: string;
+  /** Which roles form the shown palette (keys/aliases). Absent = all ten. */
+  display?: string[];
   /** GitHub login of the contributor (owner for the seed set). Optional. */
   author?: string;
   /** Upstream PR number that introduced the scheme. Absent for the seed set. */
@@ -122,6 +154,19 @@ function checkRoles(roles: unknown, errors: string[]): void {
   }
 }
 
+function checkDisplay(display: unknown, errors: string[]): void {
+  if (display === undefined) return;
+  if (!Array.isArray(display) || display.length < 2 || display.length > ROLE_KEYS.length) {
+    errors.push(`"display" must be an array of 2-${ROLE_KEYS.length} role keys`);
+    return;
+  }
+  for (const k of display) {
+    if (typeof k !== "string" || !(k.toLowerCase() in DISPLAY_ALIASES)) {
+      errors.push(`display key ${JSON.stringify(k)} is not a valid role`);
+    }
+  }
+}
+
 /** Validate a complete scheme object (the shape stored in schemes/*.json). */
 export function validateScheme(input: unknown): Result<Scheme> {
   const errors: string[] = [];
@@ -132,6 +177,7 @@ export function validateScheme(input: unknown): Result<Scheme> {
   checkName(input.name, errors);
   checkTags(input.tags, errors);
   checkRoles(input.roles, errors);
+  checkDisplay(input.display, errors);
   if (input.source !== "ai" && input.source !== "manual") {
     errors.push(`"source" must be "ai" or "manual"`);
   }
@@ -148,7 +194,7 @@ export function validateScheme(input: unknown): Result<Scheme> {
     errors.push(`"pr" must be a positive integer`);
   }
   // Reject unknown keys (mirrors additionalProperties: false).
-  const allowed = new Set(["version", "name", "tags", "roles", "source", "createdAt", "author", "pr"]);
+  const allowed = new Set(["version", "name", "tags", "roles", "display", "source", "createdAt", "author", "pr"]);
   for (const key of Object.keys(input)) {
     if (!allowed.has(key)) errors.push(`unexpected property ${JSON.stringify(key)}`);
   }

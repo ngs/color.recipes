@@ -53,6 +53,27 @@
         "white": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
       }
     },
+    "display": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10,
+      "items": {
+        "enum": [
+          "bg",
+          "background",
+          "fg",
+          "foreground",
+          "black",
+          "red",
+          "green",
+          "yellow",
+          "blue",
+          "purple",
+          "cyan",
+          "white"
+        ]
+      }
+    },
     "source": {
       "enum": ["ai", "manual"]
     },

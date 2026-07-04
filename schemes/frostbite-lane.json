@@ -21,6 +21,12 @@
     "cyan": "#55bcca",
     "white": "#c4cede"
   },
+  "display": [
+    "bg",
+    "blue",
+    "cyan",
+    "fg"
+  ],
   "source": "ai",
   "createdAt": "2026-06-18",
   "author": "ngs"

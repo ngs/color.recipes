@@ -513,7 +513,7 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
       <button type="button" class="counter" onClick={() => setListOpen(true)}>
         {counterText}
       </button>
-      {!isCode && <ValuesOverlay scheme={current} pauseProps={pauseProps} />}
+      <ValuesOverlay scheme={current} pauseProps={pauseProps} />
       {listOpen && (
         <SchemeList schemes={order} current={current} onPick={jumpTo} onClose={() => setListOpen(false)} />
       )}

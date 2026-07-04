@@ -6,7 +6,7 @@
 
 import type { IndexedScheme } from "./types.ts";
 import { hexToRgb, mix } from "./color.ts";
-import { ROLE_ORDER, type RoleKey } from "./validate.ts";
+import { ROLE_ORDER, displayKeys, type RoleKey } from "./validate.ts";
 import { EDITOR_FORMATS } from "./editorThemes.ts";
 
 export interface ExportFormat {
@@ -51,7 +51,7 @@ const ROLE_LABELS: Record<RoleKey, string> = {
 
 /** The displayed palette as (role, label, hex) triples in terminal order. */
 function roleSwatches(s: IndexedScheme): { role: RoleKey; label: string; hex: string }[] {
-  return ROLE_ORDER.map((role) => ({ role, label: ROLE_LABELS[role], hex: s.roles[role] }));
+  return displayKeys(s).map((role) => ({ role, label: ROLE_LABELS[role], hex: s.roles[role] }));
 }
 
 // ---------- minimal store-only ZIP ----------

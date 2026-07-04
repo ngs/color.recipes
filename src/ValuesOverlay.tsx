@@ -68,7 +68,7 @@ export function ValuesOverlay({
             const text = FORMATTERS[space](hex);
             const copy = () => void navigator.clipboard.writeText(text).catch(() => {});
             return (
-              // Keyed by role so the row persists and its value rolls.
+              // Always the full role set here (a complete reference), keyed by role.
               <tr key={role}>
                 <td class="dot">
                   <span class="sw" style={{ background: hex }} />
