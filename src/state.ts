@@ -4,6 +4,7 @@
 // modules — this file is only state + the URL/theme side-effects that drive it.
 import { signal, computed } from "@preact/signals";
 import type { IndexedScheme, SchemeIndex } from "./types.ts";
+import type { Scheme } from "./validate.ts";
 import { readableText, hexToOklch, mix, type ColorSpace } from "./color.ts";
 import { faviconDataUri } from "./brand.ts";
 
@@ -136,7 +137,7 @@ export function shuffle<T>(items: T[]): T[] {
 // ---------- theming ----------
 // The UI chrome adopts the displayed scheme's roles: background -> --bg,
 // foreground -> --fg, and the most-chromatic ANSI color -> --accent.
-export function applyTheme(scheme: IndexedScheme): void {
+export function applyTheme(scheme: Pick<Scheme, "roles">): void {
   const { background: bg, foreground: fg } = scheme.roles;
   const ansi = [
     scheme.roles.red,

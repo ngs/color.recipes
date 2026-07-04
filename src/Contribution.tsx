@@ -1,42 +1,18 @@
 // Zero-match contribution flow (SPEC §1, §7): copy the AI prompt -> paste the
 // returned JSON -> normalize + preview -> GitHub login -> fork + PR via the
 // Worker. The app fills version/source/createdAt; the AI returns only
-// name/tags/colors.
+// name/tags/roles.
 import { Fragment } from "preact";
 import type { ComponentChildren } from "preact";
 import { useState, useEffect, useMemo, useRef, useCallback } from "preact/hooks";
-import { validateRepoName, roleColors, slugify, type Scheme } from "./validate.ts";
+import { validateRepoName, slugify, displayKeys, type Scheme, type RoleKey } from "./validate.ts";
 import { completeScheme } from "./roles.ts";
 import { readableText } from "./color.ts";
-import { activeTags, navMode, setUrl } from "./state.ts";
+import { activeTags, navMode, setUrl, applyTheme } from "./state.ts";
+import { buildPrompt } from "./prompt.ts";
 import { Icon, ICONS } from "./icons.tsx";
 
 const DEFAULT_FORK = "color.recipes"; // upstream repo name; the default fork name
-
-// Frozen template (SPEC §7). {{tags}} is filled at runtime. The AI returns
-// name/tags/roles; the app fills version/source/createdAt/author.
-const PROMPT_TEMPLATE = `You are a color palette curator. Create ONE editor / terminal color scheme that fits these tags.
-
-Tags: {{tags}}
-
-Return a single JSON object with:
-- "name": a short, evocative English name for the scheme.
-- "tags": lowercase English tags (include the given tags, add 2-5 more for
-  mood / hue / use-case), 5-8 total.
-- "roles": an object of #RRGGBB hex colors with EXACTLY these keys:
-    "background", "foreground",
-    "black", "red", "green", "yellow", "blue", "purple", "cyan", "white"
-  It must work as an editor theme: "background" and "foreground" contrast
-  strongly; the eight ANSI colors (black…white) are legible on the background
-  and clearly distinct in hue (red reddish, green greenish, and so on).
-
-Output ONLY the JSON below. No prose, no markdown code fences, no comments.
-
-{"name":"...","tags":["..."],"roles":{"background":"#......","foreground":"#......","black":"#......","red":"#......","green":"#......","yellow":"#......","blue":"#......","purple":"#......","cyan":"#......","white":"#......"}}`;
-
-function buildPrompt(tags: string[]): string {
-  return PROMPT_TEMPLATE.replace("{{tags}}", tags.join(", ") || "(none)");
-}
 
 /** Strip markdown code fences and surrounding prose, then JSON.parse (SPEC §7). */
 function parsePasted(raw: string): unknown {
@@ -65,7 +41,15 @@ function normalize(raw: string): { scheme: Scheme; errors?: undefined } | { sche
   }
   const result = completeScheme(parsed, today());
   if (!result.ok) return { errors: result.errors };
-  return { scheme: result.value };
+  
+  const scheme = { ...result.value };
+  if (Array.isArray(scheme.tags)) {
+    scheme.tags = scheme.tags.filter(t => typeof t === "string" && t.toLowerCase() !== "ai-generated" && t.toLowerCase() !== "ai");
+    if (scheme.tags.length === 0) {
+      return { errors: ["Scheme must have at least one valid tag (excluding 'ai' / 'ai-generated')"] };
+    }
+  }
+  return { scheme };
 }
 
 // ---------- fork API ----------
@@ -210,7 +194,8 @@ export function Contribution({ tags }: { tags: string[] }) {
     navMode.value = "replace";
   }, []);
 
-  const prompt = useMemo(() => buildPrompt(tags), [tags.join(",")]);
+  const tagKey = tags.join(",");
+  const prompt = useMemo(() => buildPrompt(tags), [tagKey]);
   const [copied, setCopied] = useState(false);
   const [paste, setPaste] = useState("");
   const [current, setCurrent] = useState<Scheme | undefined>(undefined);
@@ -218,6 +203,12 @@ export function Contribution({ tags }: { tags: string[] }) {
   const [submitting, setSubmitting] = useState(false);
   const [opened, setOpened] = useState(false);
   const [fork, setFork] = useState<{ login: string; owners: ForkOwner[] } | null>(null);
+
+  // AI Logic State
+  const [generating, setGenerating] = useState(false);
+  const ranAiRef = useRef("");
+  const aiRequestSeq = useRef(0);
+  const swatchRefMap = useRef<Partial<Record<RoleKey, HTMLInputElement | null>>>({});
 
   const renderPreview = (text: string): void => {
     const result = normalize(text);
@@ -244,10 +235,115 @@ export function Contribution({ tags }: { tags: string[] }) {
     });
   };
 
+  // Run client-side Firebase AI Logic (browser -> Firebase AI Logic -> Gemini).
+  // The heavy Firebase SDK is loaded on demand via dynamic import so the gallery
+  // bundle stays light; the returned name/tags/roles is validated by renderPreview.
+  const runAiLogic = async (): Promise<void> => {
+    if (tags.length === 0) return;
+    if (ranAiRef.current === tagKey) return;
+    ranAiRef.current = tagKey;
+    const requestId = ++aiRequestSeq.current;
+    const isActiveRequest = () => aiRequestSeq.current === requestId && activeTags.peek().join(",") === tagKey;
+
+    setGenerating(true);
+    setNotice(null);
+    // Keep existing preview and text when regenerating to prevent layout height collapsing glitch
+    if (!current) {
+      setCurrent(undefined);
+      setPaste("");
+    }
+
+    try {
+      const { generateScheme } = await import("./ai-logic.ts");
+      const data = await generateScheme(tags);
+      if (!isActiveRequest()) return;
+
+      const jsonStr = JSON.stringify(data, null, 2);
+      setPaste(jsonStr);
+      renderPreview(jsonStr);
+    } catch (e) {
+      if (!isActiveRequest()) return;
+      ranAiRef.current = ""; // Reset to allow retrying
+      const msg = e instanceof Error ? e.message : String(e);
+      setNotice({
+        kind: "error",
+        node: `AI Generation failed: ${msg}. You can still copy the prompt below and run it manually.`,
+      });
+    } finally {
+      if (isActiveRequest()) setGenerating(false);
+    }
+  };
+
+  // Generation is explicit (the "(Re)Generate" button below) — not automatic on
+  // tag change. Only clear the preview when there are no tags left to act on.
+  useEffect(() => {
+    aiRequestSeq.current++;
+    ranAiRef.current = "";
+    setGenerating(false);
+    if (tags.length === 0) {
+      setCurrent(undefined);
+      setPaste("");
+      setNotice(null);
+    }
+  }, [tagKey]);
+
+  // Retint the whole UI chrome with the previewed scheme (like the gallery does),
+  // so generating or editing colors updates the on-screen palette live.
+  useEffect(() => {
+    if (!current) return;
+    const rafId = requestAnimationFrame(() => {
+      applyTheme(current);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [current]);
+
   const copy = async (): Promise<void> => {
     await navigator.clipboard?.writeText(prompt);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
+  };
+
+  const updateRoleColor = (role: RoleKey, newHex: string) => {
+    if (!current) return;
+    const updatedRoles = { ...current.roles, [role]: newHex };
+    const updatedScheme: Scheme = { ...current, roles: updatedRoles };
+    setCurrent(updatedScheme);
+
+    // Sync textarea text
+    setPaste(
+      JSON.stringify(
+        {
+          name: updatedScheme.name,
+          tags: updatedScheme.tags,
+          ...(updatedScheme.display ? { display: updatedScheme.display } : {}),
+          roles: updatedScheme.roles,
+        },
+        null,
+        2,
+      ),
+    );
+
+    setNotice({
+      kind: "ok",
+      node: (
+        <Fragment>
+          <strong>{updatedScheme.name}</strong> — {updatedScheme.tags.join(", ")}
+          <br />
+          <small>schemes/{slugify(updatedScheme.name)}.json (Modified)</small>
+          <br />
+          <small>
+            bg {updatedScheme.roles.background} · fg {updatedScheme.roles.foreground}
+          </small>
+        </Fragment>
+      ),
+    });
+  };
+
+  const handleSwatchClick = (role: RoleKey) => {
+    const input = swatchRefMap.current[role];
+    if (input) {
+      input.click();
+    }
   };
 
   const beginSubmit = async (): Promise<void> => {
@@ -306,60 +402,137 @@ export function Contribution({ tags }: { tags: string[] }) {
       <h1>No matching scheme yet</h1>
       <p>
         {tags.length
-          ? `Nothing matches ${tags.map((t) => `“${t}”`).join(" + ")}. Generate one with your own AI and contribute it as a PR.`
+          ? `Nothing matches ${tags.map((t) => `“${t}”`).join(" + ")}.`
           : "Search by tag above, or contribute a new scheme below."}
       </p>
 
-      <div class="block">
-        <label>1. Copy this prompt and run it in your own AI (e.g. Claude)</label>
-        <pre class="prompt-box">{prompt}</pre>
-        <div class="row">
-          <button class="btn btn-primary" onClick={copy}>
-            {copied ? (
-              <Fragment>
-                Copied <Icon def={ICONS.check} />
-              </Fragment>
-            ) : (
-              "Copy prompt"
-            )}
-          </button>
+      {/* Collapsible Prompt Accordion */}
+      <details class="prompt-accordion">
+        <summary class="prompt-summary">
+          <span>Need manual generation? Copy prompt for Claude / ChatGPT</span>
+          <span class="accordion-chevron">
+            <Icon def={ICONS.chevronDown} />
+          </span>
+        </summary>
+        <div class="block prompt-accordion-content">
+          <label>Copy this prompt and run it in your own AI (e.g. Claude)</label>
+          <pre class="prompt-box">{prompt}</pre>
+          <div class="row">
+            <button class="btn btn-primary" onClick={copy}>
+              {copied ? (
+                <Fragment>
+                  Copied <Icon def={ICONS.check} />
+                </Fragment>
+              ) : (
+                "Copy prompt"
+              )}
+            </button>
+          </div>
         </div>
-      </div>
+      </details>
 
-      <div class="block">
-        <label>2. Paste the JSON it returns, then preview</label>
+      <div class={["block", generating && "is-generating"].filter(Boolean).join(" ")} style="position: relative;">
+        {generating && (
+          <div class="ai-logic-overlay" role="status" aria-live="polite">
+            <div class="ai-logic-generating animate-pulse">
+              <div class="spinner-ring" aria-hidden="true" />
+              <span>Generating color recipe with Firebase AI Logic...</span>
+            </div>
+          </div>
+        )}
+        <label>JSON Data</label>
         <textarea
-          placeholder={'{"name":"…","tags":["…"],"colors":["#……","#……"]}'}
+          placeholder={'{"name":"…","tags":["…"],"roles":{"background":"#……","foreground":"#……"}}'}
           value={paste}
+          disabled={generating}
           onInput={(e) => {
             const v = (e.target as HTMLTextAreaElement).value;
             setPaste(v);
-            if (current || v.trim()) renderPreview(v);
+            if (!v.trim()) {
+              setCurrent(undefined);
+              setNotice(null);
+            } else if (current || v.trim()) {
+              renderPreview(v);
+            }
           }}
         />
         <div class="row">
-          <button class="btn" onClick={() => renderPreview(paste)}>
-            Preview
-          </button>
-          <button class="btn btn-primary" disabled={!current || submitting || opened} onClick={beginSubmit}>
-            {opened ? (
-              <Fragment>
-                Opened <Icon def={ICONS.check} />
-              </Fragment>
-            ) : submitting ? (
-              "Submitting…"
-            ) : (
-              "Log in & open PR"
-            )}
-          </button>
+          {tags.length > 0 && (
+            <button
+              class={["btn", !current && "btn-primary"].filter(Boolean).join(" ")}
+              disabled={generating}
+              onClick={() => { ranAiRef.current = ""; void runAiLogic(); }}
+            >
+              {generating ? "Generating…" : current ? "Regenerate with AI Logic" : "Generate with AI Logic"}
+            </button>
+          )}
+          {current && (
+            <button class="btn btn-primary" disabled={submitting || opened || generating} onClick={beginSubmit}>
+              {opened ? (
+                <Fragment>
+                  Opened <Icon def={ICONS.check} />
+                </Fragment>
+              ) : submitting ? (
+                "Submitting…"
+              ) : (
+                <Fragment>
+                  <Icon def={ICONS.github} /> Log in &amp; open PR
+                </Fragment>
+              )}
+            </button>
+          )}
         </div>
+
         {current && (
-          <div class="preview-swatches">
-            {roleColors(current).map((hex, i) => (
-              <div key={i} title={hex} style={`background:${hex};color:${readableText(hex)}`} />
-            ))}
+          <div class={["preview-edit-container", generating && "is-generating"].filter(Boolean).join(" ")}>
+            <label class="swatches-adjust-label">Adjust colors with the color picker:</label>
+            <div class="preview-swatches editable">
+              {displayKeys(current).map((role) => {
+                const hex = current.roles[role];
+                return (
+                  <div
+                    role="button"
+                    tabIndex={generating ? -1 : 0}
+                    key={role}
+                    class="swatch-picker-container"
+                    title={`${role}: ${hex}`}
+                    aria-label={`Edit ${role} color ${hex}`}
+                    style={`background:${hex};color:${readableText(hex)}`}
+                    onClick={() => {
+                      if (!generating) handleSwatchClick(role);
+                    }}
+                    onKeyDown={(e) => {
+                      if (generating) return;
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleSwatchClick(role);
+                      }
+                    }}
+                  >
+                    <span class="swatch-role-label">{role}</span>
+                    <input
+                      ref={(el) => {
+                        swatchRefMap.current[role] = el;
+                      }}
+                      type="color"
+                      disabled={generating}
+                      tabIndex={-1}
+                      class="swatch-color-input"
+                      value={hex}
+                      onClick={(e) => e.stopPropagation()}
+                      onInput={(e) => {
+                        const newHex = (e.target as HTMLInputElement).value;
+                        updateRoleColor(role, newHex);
+                      }}
+                    />
+                    <span class="swatch-color-value">{hex}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
+
         {notice && <div class={`notice ${notice.kind}`}>{notice.node}</div>}
         {fork && (
           <ForkPicker

@@ -860,6 +860,181 @@ textarea {
   flex: 1;
 }
 
+/* AI Logic Generating & Loading ring */
+.ai-logic-generating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--line);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.spinner-ring {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner-ring,
+  .animate-pulse {
+    animation: none;
+  }
+}
+
+/* Collapsible Prompt Accordion */
+.prompt-accordion {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-top: 18px;
+  background: #11141b;
+  overflow: hidden;
+}
+
+.prompt-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+  list-style: none;
+}
+
+.prompt-summary:hover {
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--fg);
+}
+
+.prompt-summary::-webkit-details-marker {
+  display: none;
+}
+
+.prompt-summary::marker {
+  content: "";
+}
+
+.accordion-chevron {
+  display: flex;
+  align-items: center;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--muted);
+}
+
+.prompt-accordion[open] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.prompt-accordion-content {
+  padding: 14px 16px 16px 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 0 !important;
+}
+
+/* Color Adjustable Preview Swatches */
+.preview-edit-container {
+  margin-top: 20px;
+}
+
+.swatches-adjust-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.preview-swatches.editable {
+  display: flex;
+  height: 72px; /* Taller for interactive editing */
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 0;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.swatch-picker-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 4px;
+  cursor: pointer;
+  position: relative;
+  transition: flex-grow 0.25s cubic-bezier(0.4, 0, 0.2, 1), filter 0.2s ease;
+  user-select: none;
+}
+
+.swatch-picker-container:hover {
+  flex-grow: 1.25;
+  filter: brightness(1.06);
+}
+
+.swatch-picker-container:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.swatch-role-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.72;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.swatch-color-value {
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.swatch-color-input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
 .notice {
   margin-top: 12px;
   padding: 10px 14px;
@@ -1427,4 +1602,41 @@ textarea {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ---------- AI Logic Generating Overlay (no layout shift) ---------- */
+.is-generating > :not(.ai-logic-overlay) {
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+
+.ai-logic-overlay {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border-radius: var(--radius);
+  pointer-events: auto; /* blocks clicks under it */
+}
+
+.ai-logic-overlay .ai-logic-generating {
+  margin: 0;
+  background: #11141b;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  padding: 16px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-generating > :not(.ai-logic-overlay) {
+    transition: none;
+  }
 }
