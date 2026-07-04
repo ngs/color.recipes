@@ -253,7 +253,7 @@ export function Contribution({ tags }: { tags: string[] }) {
     try {
       const { generateScheme } = await import("./ai-logic.ts");
       const data = await generateScheme(tags);
-      if (tags.join(",") !== tagKey) return;
+      if (activeTags.peek().join(",") !== tagKey) return;
       
       const jsonStr = JSON.stringify(data, null, 2);
       setPaste(jsonStr);
