@@ -258,9 +258,10 @@ export function Contribution({ tags }: { tags: string[] }) {
       renderPreview(jsonStr);
     } catch (e) {
       ranAiRef.current = ""; // Reset to allow retrying
+      const msg = e instanceof Error ? e.message : String(e);
       setNotice({
         kind: "error",
-        node: `AI Generation failed: ${(e as Error).message}. You can still copy the prompt below and run it manually.`,
+        node: `AI Generation failed: ${msg}. You can still copy the prompt below and run it manually.`,
       });
     } finally {
       setGenerating(false);
@@ -491,6 +492,7 @@ export function Contribution({ tags }: { tags: string[] }) {
                         swatchRefMap.current[role] = el;
                       }}
                       type="color"
+                      tabIndex={-1}
                       class="swatch-color-input"
                       value={hex}
                       onClick={(e) => e.stopPropagation()}
