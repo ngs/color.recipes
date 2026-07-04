@@ -34,6 +34,30 @@ describe("Contribution", () => {
     expect(container.querySelectorAll(".preview-swatches > div").length).toBe(10);
     expect(container.querySelector(".notice")?.className).toContain("ok");
 
+    // Test that 'ai' and 'ai-generated' tags are stripped
+    const jsonWithAiTags = JSON.stringify({
+      name: "AI Tide",
+      tags: ["ocean", "ai", "ai-generated"],
+      roles: JSON.parse(json).roles,
+    });
+    await fireEvent.input(ta, { target: { value: jsonWithAiTags } });
+    expect(container.querySelector(".notice")?.className).toContain("ok");
+    // Verify tags are displayed without 'ai' tags
+    const noticeText = container.querySelector(".notice")?.textContent || "";
+    expect(noticeText).toContain("ocean");
+    expect(noticeText).not.toContain("ai,");
+    expect(noticeText).not.toContain(" ai-generated");
+    
+    // Test error when all tags are stripped out
+    const jsonOnlyAiTags = JSON.stringify({
+      name: "Only AI",
+      tags: ["ai", "ai-generated"],
+      roles: JSON.parse(json).roles,
+    });
+    await fireEvent.input(ta, { target: { value: jsonOnlyAiTags } });
+    expect(container.querySelector(".notice")?.className).toContain("error");
+    expect(container.querySelector(".notice")?.textContent).toContain("Scheme must have at least one valid tag");
+
     await fireEvent.input(ta, { target: { value: "{ not json" } });
     expect(container.querySelector(".notice")?.className).toContain("error");
   });
