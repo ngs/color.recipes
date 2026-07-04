@@ -60,16 +60,21 @@ export const DISPLAY_ALIASES: Record<string, RoleKey> = {
   white: "white",
 };
 
+function displayAlias(key: string): RoleKey | undefined {
+  if (!Object.prototype.hasOwnProperty.call(DISPLAY_ALIASES, key)) return undefined;
+  return DISPLAY_ALIASES[key];
+}
+
 /** The roles shown as the palette: the scheme's `display` list, or all ten. */
 export function displayKeys(scheme: { display?: string[] }): RoleKey[] {
   const d = scheme.display;
-  if (!d || d.length === 0) return ROLE_ORDER;
+  if (!d || d.length === 0) return [...ROLE_ORDER];
   const keys: RoleKey[] = [];
   for (const k of d) {
-    const role = DISPLAY_ALIASES[k.toLowerCase()];
+    const role = displayAlias(k);
     if (role) keys.push(role);
   }
-  return keys.length ? keys : ROLE_ORDER;
+  return keys.length ? keys : [...ROLE_ORDER];
 }
 
 /** The shown palette as hex, honoring `display` (defaults to {@link ROLE_ORDER}). */
@@ -160,9 +165,19 @@ function checkDisplay(display: unknown, errors: string[]): void {
     errors.push(`"display" must be an array of 2-${ROLE_KEYS.length} role keys`);
     return;
   }
+  const seen = new Set<RoleKey>();
   for (const k of display) {
-    if (typeof k !== "string" || !(k.toLowerCase() in DISPLAY_ALIASES)) {
+    if (typeof k !== "string") {
       errors.push(`display key ${JSON.stringify(k)} is not a valid role`);
+      continue;
+    }
+    const role = displayAlias(k);
+    if (!role) {
+      errors.push(`display key ${JSON.stringify(k)} is not a valid role`);
+    } else if (seen.has(role)) {
+      errors.push(`display role ${JSON.stringify(role)} must not be repeated`);
+    } else {
+      seen.add(role);
     }
   }
 }

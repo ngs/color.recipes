@@ -49,7 +49,7 @@ const ROLE_LABELS: Record<RoleKey, string> = {
   white: "White",
 };
 
-/** The displayed palette as (role, label, hex) triples in terminal order. */
+/** The displayed palette as (role, label, hex) triples in curated display order. */
 function roleSwatches(s: IndexedScheme): { role: RoleKey; label: string; hex: string }[] {
   return displayKeys(s).map((role) => ({ role, label: ROLE_LABELS[role], hex: s.roles[role] }));
 }

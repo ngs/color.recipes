@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { validateScheme, validateRepoName, slugify, roleColors, displayKeys } from "./validate.ts";
+import { validateScheme, validateRepoName, slugify, roleColors, displayKeys, ROLE_ORDER } from "./validate.ts";
 import { completeScheme } from "./roles.ts";
 import { TEST_ROLES } from "./testutil.ts";
 
@@ -74,13 +74,18 @@ describe("validate", () => {
     };
     // No display -> all ten roles in ROLE_ORDER (bg first, fg last).
     expect(roleColors(base).length).toBe(10);
+    expect(displayKeys({})).toEqual(ROLE_ORDER);
+    expect(displayKeys({})).not.toBe(ROLE_ORDER);
     // A display list -> just those roles, in order; bg/fg aliases resolve.
     const scheme = { ...base, display: ["bg", "red", "fg"] };
     expect(validateScheme(scheme).ok).toBe(true);
     expect(displayKeys(scheme)).toEqual(["background", "red", "foreground"]);
     expect(roleColors(scheme)).toEqual([TEST_ROLES.background, TEST_ROLES.red, TEST_ROLES.foreground]);
-    // Invalid keys / too short are rejected.
+    // Invalid keys / too short / duplicate resolved roles are rejected.
     expect(validateScheme({ ...base, display: ["bg", "nope"] }).ok).toBe(false);
+    expect(validateScheme({ ...base, display: ["BG", "red"] }).ok).toBe(false);
+    expect(validateScheme({ ...base, display: ["__proto__", "red"] }).ok).toBe(false);
+    expect(validateScheme({ ...base, display: ["bg", "background"] }).ok).toBe(false);
     expect(validateScheme({ ...base, display: ["bg"] }).ok).toBe(false);
   });
 
