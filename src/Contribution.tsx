@@ -484,13 +484,16 @@ export function Contribution({ tags }: { tags: string[] }) {
                 return (
                   <div
                     role="button"
-                    tabIndex={0}
+                    tabIndex={generating ? -1 : 0}
                     key={role}
                     class="swatch-picker-container"
                     title={`${role}: ${hex}`}
                     style={`background:${hex};color:${readableText(hex)}`}
-                    onClick={() => handleSwatchClick(role)}
+                    onClick={() => {
+                      if (!generating) handleSwatchClick(role);
+                    }}
                     onKeyDown={(e) => {
+                      if (generating) return;
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
                         handleSwatchClick(role);
@@ -503,6 +506,7 @@ export function Contribution({ tags }: { tags: string[] }) {
                         swatchRefMap.current[role] = el;
                       }}
                       type="color"
+                      disabled={generating}
                       tabIndex={-1}
                       class="swatch-color-input"
                       value={hex}
