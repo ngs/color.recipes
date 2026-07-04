@@ -275,6 +275,8 @@ export function Contribution({ tags }: { tags: string[] }) {
       ranAiRef.current = "";
       setCurrent(undefined);
       setPaste("");
+      setNotice(null);
+      setGenerating(false);
     }
   }, [tags]);
 

@@ -77,7 +77,13 @@ async function buildModel() {
  *  Logic. Throws on network/model/parse failure; the caller handles the error. */
 export async function generateScheme(tags: string[]): Promise<AiScheme> {
   modelPromise ??= buildModel();
-  const model = await modelPromise;
+  let model;
+  try {
+    model = await modelPromise;
+  } catch (e) {
+    modelPromise = null;
+    throw e;
+  }
   const result = await model.generateContent(buildPrompt(tags));
   const text = result.response.text();
   return JSON.parse(text) as AiScheme;
