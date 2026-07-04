@@ -9,7 +9,7 @@ Tags: {{tags}}
 Return a single JSON object with:
 - "name": a short, evocative English name for the scheme.
 - "tags": lowercase English tags (include the given tags, add 2-5 more for
-  mood / hue / use-case), 5-8 total.
+  mood / hue / use-case), 5-8 total. Do NOT include 'ai' or 'ai-generated'.
 - "roles": an object of #RRGGBB hex colors with EXACTLY these keys:
     "background", "foreground",
     "black", "red", "green", "yellow", "blue", "purple", "cyan", "white"
