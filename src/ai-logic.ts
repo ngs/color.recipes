@@ -58,11 +58,13 @@ async function buildModel() {
         provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
         isTokenAutoRefreshEnabled: true,
       });
-    } catch (e) {
+    } catch (e: any) {
       // initializeAppCheck throws if already initialized (e.g. a second flow open);
       // the existing instance is fine, so ignore. If it's a misconfiguration, rethrow.
-      const msg = e instanceof Error ? e.message : String(e);
-      if (!msg.includes("already initialized")) {
+      const isAlreadyInitialized =
+        e?.code === "appCheck/already-initialized" ||
+        (e instanceof Error ? e.message : String(e)).includes("already initialized");
+      if (!isAlreadyInitialized) {
         throw e;
       }
     }
