@@ -16,8 +16,6 @@ export const firebaseConfig = {
 
 // reCAPTCHA Enterprise site key for Firebase App Check (web). App Check attests
 // that AI Logic requests come from the genuine app, so bots can't burn the free
-// Gemini quota. Fill this in after enabling App Check in the Firebase console and
-// registering the color.recipes domain, then turn on App Check enforcement for
-// AI Logic. Left empty, App Check init is skipped (fine while enforcement is off,
-// but enable it before relying on quota protection).
+// Gemini quota. (If empty, App Check init is skipped—fine for local dev before
+// enforcement is enabled).
 export const RECAPTCHA_SITE_KEY = "6LdA8UMtAAAAAOBXOk14A1DFM2fr54Nm1xVhdhJf";

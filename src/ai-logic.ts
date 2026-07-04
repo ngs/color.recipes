@@ -21,8 +21,8 @@ export interface AiScheme {
   roles: Record<string, string>;
 }
 
-// Structured-output schema handed to Gemini so it must return exactly the ten
-// roles as strings. Built from ROLE_KEYS so it can never drift from the palette.
+// Structured-output schema handed to Gemini to request the roles as strings.
+// Built from ROLE_KEYS so the property names match the current palette.
 function responseSchema() {
   const roleProps: Record<string, ReturnType<typeof Schema.string>> = {};
   for (const key of ROLE_KEYS) {
