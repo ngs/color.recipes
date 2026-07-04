@@ -283,7 +283,11 @@ export function Contribution({ tags }: { tags: string[] }) {
   // Retint the whole UI chrome with the previewed scheme (like the gallery does),
   // so generating or editing colors updates the on-screen palette live.
   useEffect(() => {
-    if (current) applyTheme(current);
+    if (!current) return;
+    const rafId = requestAnimationFrame(() => {
+      applyTheme(current);
+    });
+    return () => cancelAnimationFrame(rafId);
   }, [current]);
 
   const copy = async (): Promise<void> => {
@@ -430,7 +434,7 @@ export function Contribution({ tags }: { tags: string[] }) {
         )}
         <label>JSON Data</label>
         <textarea
-          placeholder={'{"name":"…","tags":["…"],"roles":{"primary":"#……","surface":"#……"}}'}
+          placeholder={'{"name":"…","tags":["…"],"roles":{"background":"#……","foreground":"#……"}}'}
           value={paste}
           disabled={generating}
           onInput={(e) => {
