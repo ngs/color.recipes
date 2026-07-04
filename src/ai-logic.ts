@@ -58,9 +58,13 @@ async function buildModel() {
         provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
         isTokenAutoRefreshEnabled: true,
       });
-    } catch {
+    } catch (e) {
       // initializeAppCheck throws if already initialized (e.g. a second flow open);
-      // the existing instance is fine, so ignore.
+      // the existing instance is fine, so ignore. If it's a misconfiguration, rethrow.
+      const msg = e instanceof Error ? e.message : String(e);
+      if (!msg.includes("already initialized")) {
+        throw e;
+      }
     }
   }
   const ai = getAI(app, { backend: new GoogleAIBackend() });
