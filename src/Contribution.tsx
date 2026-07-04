@@ -428,9 +428,9 @@ export function Contribution({ tags }: { tags: string[] }) {
 
       <div class={["block", generating && "is-generating"].filter(Boolean).join(" ")} style="position: relative;">
         {generating && (
-          <div class="ai-logic-overlay">
+          <div class="ai-logic-overlay" role="status" aria-live="polite">
             <div class="ai-logic-generating animate-pulse">
-              <div class="spinner-ring" />
+              <div class="spinner-ring" aria-hidden="true" />
               <span>Generating color recipe with Firebase AI Logic...</span>
             </div>
           </div>
