@@ -73,7 +73,25 @@
           "cyan",
           "white"
         ]
-      }
+      },
+      "allOf": [
+        {
+          "not": {
+            "allOf": [
+              { "contains": { "const": "bg" } },
+              { "contains": { "const": "background" } }
+            ]
+          }
+        },
+        {
+          "not": {
+            "allOf": [
+              { "contains": { "const": "fg" } },
+              { "contains": { "const": "foreground" } }
+            ]
+          }
+        }
+      ]
     },
     "source": {
       "enum": ["ai", "manual"]

@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { Ajv } from "ajv";
+import schemeSchema from "../schema/scheme.schema.json";
 import { validateScheme, validateRepoName, slugify, roleColors, displayKeys, ROLE_ORDER } from "./validate.ts";
 import { completeScheme } from "./roles.ts";
 import { TEST_ROLES } from "./testutil.ts";
@@ -87,6 +89,10 @@ describe("validate", () => {
     expect(validateScheme({ ...base, display: ["__proto__", "red"] }).ok).toBe(false);
     expect(validateScheme({ ...base, display: ["bg", "background"] }).ok).toBe(false);
     expect(validateScheme({ ...base, display: ["bg"] }).ok).toBe(false);
+
+    const validateJson = new Ajv().compile(schemeSchema);
+    expect(validateJson({ ...base, display: ["bg", "background"] })).toBe(false);
+    expect(validateJson({ ...base, display: ["fg", "foreground"] })).toBe(false);
   });
 
   it("validateRepoName enforces GitHub name rules", () => {
