@@ -28,6 +28,10 @@ function responseSchema() {
   for (const key of ROLE_KEYS) {
     roleProps[key] = Schema.string({ description: "#RRGGBB hex color" });
   }
+  const roles = Schema.object({
+    properties: roleProps,
+    additionalProperties: false,
+  });
   return Schema.object({
     properties: {
       name: Schema.string({ description: "a short, evocative English name for the scheme" }),
@@ -35,8 +39,9 @@ function responseSchema() {
         items: Schema.string(),
         description: "5-8 lowercase English tags (include the input tags); do NOT include 'ai' or 'ai-generated'",
       }),
-      roles: Schema.object({ properties: roleProps }),
+      roles,
     },
+    additionalProperties: false,
   });
 }
 

@@ -1,7 +1,7 @@
 // Zero-match contribution flow (SPEC §1, §7): copy the AI prompt -> paste the
 // returned JSON -> normalize + preview -> GitHub login -> fork + PR via the
 // Worker. The app fills version/source/createdAt; the AI returns only
-// name/tags/colors.
+// name/tags/roles.
 import { Fragment } from "preact";
 import type { ComponentChildren } from "preact";
 import { useState, useEffect, useMemo, useRef, useCallback } from "preact/hooks";
@@ -194,7 +194,8 @@ export function Contribution({ tags }: { tags: string[] }) {
     navMode.value = "replace";
   }, []);
 
-  const prompt = useMemo(() => buildPrompt(tags), [tags.join(",")]);
+  const tagKey = tags.join(",");
+  const prompt = useMemo(() => buildPrompt(tags), [tagKey]);
   const [copied, setCopied] = useState(false);
   const [paste, setPaste] = useState("");
   const [current, setCurrent] = useState<Scheme | undefined>(undefined);
@@ -206,6 +207,7 @@ export function Contribution({ tags }: { tags: string[] }) {
   // AI Logic State
   const [generating, setGenerating] = useState(false);
   const ranAiRef = useRef("");
+  const aiRequestSeq = useRef(0);
   const swatchRefMap = useRef<Partial<Record<RoleKey, HTMLInputElement | null>>>({});
 
   const renderPreview = (text: string): void => {
@@ -236,11 +238,12 @@ export function Contribution({ tags }: { tags: string[] }) {
   // Run client-side Firebase AI Logic (browser -> Firebase AI Logic -> Gemini).
   // The heavy Firebase SDK is loaded on demand via dynamic import so the gallery
   // bundle stays light; the returned name/tags/roles is validated by renderPreview.
-  const runAiLogic = useCallback(async () => {
+  const runAiLogic = async (): Promise<void> => {
     if (tags.length === 0) return;
-    const tagKey = tags.join(",");
     if (ranAiRef.current === tagKey) return;
     ranAiRef.current = tagKey;
+    const requestId = ++aiRequestSeq.current;
+    const isActiveRequest = () => aiRequestSeq.current === requestId && activeTags.peek().join(",") === tagKey;
 
     setGenerating(true);
     setNotice(null);
@@ -253,12 +256,13 @@ export function Contribution({ tags }: { tags: string[] }) {
     try {
       const { generateScheme } = await import("./ai-logic.ts");
       const data = await generateScheme(tags);
-      if (activeTags.peek().join(",") !== tagKey) return;
-      
+      if (!isActiveRequest()) return;
+
       const jsonStr = JSON.stringify(data, null, 2);
       setPaste(jsonStr);
       renderPreview(jsonStr);
     } catch (e) {
+      if (!isActiveRequest()) return;
       ranAiRef.current = ""; // Reset to allow retrying
       const msg = e instanceof Error ? e.message : String(e);
       setNotice({
@@ -266,21 +270,22 @@ export function Contribution({ tags }: { tags: string[] }) {
         node: `AI Generation failed: ${msg}. You can still copy the prompt below and run it manually.`,
       });
     } finally {
-      setGenerating(false);
+      if (isActiveRequest()) setGenerating(false);
     }
-  }, [tags, current]);
+  };
 
   // Generation is explicit (the "(Re)Generate" button below) — not automatic on
   // tag change. Only clear the preview when there are no tags left to act on.
   useEffect(() => {
+    aiRequestSeq.current++;
+    ranAiRef.current = "";
+    setGenerating(false);
     if (tags.length === 0) {
-      ranAiRef.current = "";
       setCurrent(undefined);
       setPaste("");
       setNotice(null);
-      setGenerating(false);
     }
-  }, [tags]);
+  }, [tagKey]);
 
   // Retint the whole UI chrome with the previewed scheme (like the gallery does),
   // so generating or editing colors updates the on-screen palette live.
@@ -491,6 +496,7 @@ export function Contribution({ tags }: { tags: string[] }) {
                     key={role}
                     class="swatch-picker-container"
                     title={`${role}: ${hex}`}
+                    aria-label={`Edit ${role} color ${hex}`}
                     style={`background:${hex};color:${readableText(hex)}`}
                     onClick={() => {
                       if (!generating) handleSwatchClick(role);

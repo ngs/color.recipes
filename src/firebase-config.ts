@@ -6,7 +6,8 @@
 // key. Still, restrict the key by HTTP referrer (color.recipes + localhost) in
 // the Google Cloud console as defense in depth.
 export const firebaseConfig = {
-  apiKey: "AIzaSyAw3s1waowzUofmZIfuLJUUQGzT-a0QhgE",
+  // Public Firebase Web API key; scanner allowlist: gitleaks:allow
+  apiKey: "AIzaSyAw3s1waowzUofmZIfuLJUUQGzT-a0QhgE", // pragma: allowlist secret
   authDomain: "color-recipes.firebaseapp.com",
   projectId: "color-recipes",
   storageBucket: "color-recipes.firebasestorage.app",

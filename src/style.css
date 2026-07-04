@@ -1605,7 +1605,7 @@ textarea {
 }
 
 /* ---------- AI Logic Generating Overlay (no layout shift) ---------- */
-.is-generating {
+.is-generating > :not(.ai-logic-overlay) {
   opacity: 0.85;
   transition: opacity 0.25s ease;
 }
@@ -1635,3 +1635,8 @@ textarea {
   padding: 16px 24px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .is-generating > :not(.ai-logic-overlay) {
+    transition: none;
+  }
+}
