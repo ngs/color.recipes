@@ -327,7 +327,7 @@ export function Contribution({ tags }: { tags: string[] }) {
     });
   };
 
-  const handleSwatchClick = (role: string) => {
+  const handleSwatchClick = (role: RoleKey) => {
     const input = swatchRefMap.current[role];
     if (input) {
       input.click();
