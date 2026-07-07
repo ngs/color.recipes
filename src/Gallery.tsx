@@ -42,6 +42,11 @@ const canCopy = typeof navigator !== "undefined" && typeof navigator.clipboard?.
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+function isTextInputTarget(target: EventTarget | null): boolean {
+  const el = target instanceof Element ? target : null;
+  return !!el?.closest("input, textarea, select, [contenteditable]");
+}
+
 function makeOrder(schemes: IndexedScheme[], startSlug: string): IndexedScheme[] {
   const order = shuffle(schemes);
   if (startSlug) {
@@ -168,14 +173,31 @@ export function Gallery({ schemes, startSlug }: { schemes: IndexedScheme[]; star
     show(order[p]);
   };
 
-  const go = (delta: number): void => {
+  const go = useCallback((delta: number): void => {
     const p = (posRef.current + delta + order.length) % order.length;
     posRef.current = p;
     setUrl(order[p].slug, activeTags.peek(), true);
     show(order[p]); // also bumps `rotation`, restarting the dwell progress
-  };
+  }, [order, show]);
   const onPrev = (): void => go(-1);
   const onNext = (): void => go(1);
+
+  useEffect(() => {
+    if (order.length <= 1 || listOpen) return;
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.altKey || e.ctrlKey || e.metaKey || isTextInputTarget(e.target)) return;
+      if (document.querySelector(".menu-list:not(.hidden)")) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        go(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        go(1);
+      }
+    };
+    document.addEventListener("keyup", onKey);
+    return () => document.removeEventListener("keyup", onKey);
+  }, [go, listOpen, order.length]);
 
   // Jump straight to a scheme picked from the browser overlay.
   const jumpTo = (scheme: IndexedScheme): void => {

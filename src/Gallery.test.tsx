@@ -30,6 +30,16 @@ describe("Gallery", () => {
     expect(container.querySelector(".caption h2")?.textContent).toBe("Alpha");
   });
 
+  it("uses left and right arrow keys to navigate schemes", async () => {
+    const { container } = render(<Gallery schemes={[A, B]} startSlug="a" />);
+
+    await fireEvent.keyUp(document, { key: "ArrowRight" });
+    expect(container.querySelector(".caption h2")?.textContent).toBe("Beta");
+
+    await fireEvent.keyUp(document, { key: "ArrowLeft" });
+    expect(container.querySelector(".caption h2")?.textContent).toBe("Alpha");
+  });
+
   it("clicking a caption tag chip toggles it into the filter", async () => {
     activeTags.value = [];
     const { container } = render(<Gallery schemes={[A]} startSlug="a" />);
