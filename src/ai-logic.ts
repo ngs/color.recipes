@@ -28,10 +28,11 @@ function responseSchema() {
   for (const key of ROLE_KEYS) {
     roleProps[key] = Schema.string({ description: "#RRGGBB hex color" });
   }
-  const roles = Schema.object({
-    properties: roleProps,
-    additionalProperties: false,
-  });
+  // No `additionalProperties`: the Gemini Developer API rejects that key in
+  // response schemas (400 "Cannot find field"). Schema.object already makes every
+  // listed property required (nothing in optionalProperties), and unknown keys are
+  // rejected downstream by the shared scheme validator.
+  const roles = Schema.object({ properties: roleProps });
   return Schema.object({
     properties: {
       name: Schema.string({ description: "a short, evocative English name for the scheme" }),
@@ -41,7 +42,6 @@ function responseSchema() {
       }),
       roles,
     },
-    additionalProperties: false,
   });
 }
 
