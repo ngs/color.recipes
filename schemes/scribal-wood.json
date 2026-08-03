@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "name": "Scribal Wood",
+  "tags": [
+    "mathematics",
+    "wood",
+    "earthy",
+    "warm",
+    "natural",
+    "academic",
+    "comfortable"
+  ],
+  "roles": {
+    "background": "#3a2e2c",
+    "foreground": "#f5f1e9",
+    "black": "#2d2422",
+    "red": "#c05850",
+    "green": "#789b74",
+    "yellow": "#d3af6b",
+    "blue": "#658fa0",
+    "purple": "#9c7fa8",
+    "cyan": "#78b5b3",
+    "white": "#fffee0"
+  },
+  "source": "ai",
+  "createdAt": "2026-08-03",
+  "author": "ngs"
+}
