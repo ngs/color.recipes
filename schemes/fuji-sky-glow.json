@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "name": "Fuji Sky Glow",
+  "tags": [
+    "fujirock",
+    "sunshine",
+    "heaven",
+    "bright",
+    "nature",
+    "outdoor",
+    "vibrant",
+    "luminous"
+  ],
+  "roles": {
+    "background": "#fcfcf8",
+    "foreground": "#3e4c5f",
+    "black": "#5a6e82",
+    "red": "#ea7c7c",
+    "green": "#8dd09a",
+    "yellow": "#f5da88",
+    "blue": "#6ba2e0",
+    "purple": "#c793e8",
+    "cyan": "#70dde8",
+    "white": "#b4c1d1"
+  },
+  "source": "ai",
+  "createdAt": "2026-08-03",
+  "author": "ngs"
+}
