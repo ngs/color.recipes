@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "name": "Overprint Night",
+  "tags": [
+    "dark",
+    "plum",
+    "print",
+    "lilac",
+    "terminal"
+  ],
+  "roles": {
+    "background": "#100d16",
+    "foreground": "#f4f0f5",
+    "black": "#5c5467",
+    "red": "#ffa4b2",
+    "green": "#9ece6a",
+    "yellow": "#e0af68",
+    "blue": "#7aa2f7",
+    "purple": "#bb9af7",
+    "cyan": "#85cdc7",
+    "white": "#dfdae3"
+  },
+  "display": [
+    "bg",
+    "purple",
+    "cyan",
+    "yellow",
+    "fg"
+  ],
+  "source": "ai",
+  "createdAt": "2026-12-22",
+  "author": "vincentkoc"
+}
